@@ -4,6 +4,7 @@ Khmer road-traffic-law Q&A: retrieve relevant law articles (RAG), then answer in
 
 ## Layout
 - `app/main.py`, `app/database.py` (ChromaDB), `app/engine/embedding.py`: FastAPI serving + embedding.
+- `app/web/`: Vue + Vite chat UI. `npm run build` there outputs `dist/`, which FastAPI serves at `/static/`.
 - `app/engine/configs/network_configs.yml`: serving model name/dim/max_length, Chroma settings.
 - `app/data/chapter_*.md`: source text. `app/data/articles.json`: parsed articles (generated).
 - `app/engine/scripts/prepare_dataset.py`: markdown -> `articles.json`.

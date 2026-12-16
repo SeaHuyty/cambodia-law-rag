@@ -1,4 +1,5 @@
 """Gemini answer generation, restricted to the retrieved law text."""
+import logging
 import os
 
 import httpx
@@ -7,6 +8,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+# Used when the main model is overloaded or too slow.
+FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite")
+logger = logging.getLogger("uvicorn.error")
 
 # Below this top cosine score the question is treated as off-topic and Gemini is not called.
 # Not calibrated against eval_questions.json yet; tune it.
@@ -53,9 +57,19 @@ async def generate_answer(question: str, sources: list[dict]) -> str:
         "generationConfig": {"temperature": 0.1, "maxOutputTokens": 1024},
     }
     async with httpx.AsyncClient(timeout=30) as client:
-        r = await client.post(
-            _URL.format(model=GEMINI_MODEL), json=body, headers={"x-goog-api-key": key}
-        )
+        async def call(model: str) -> httpx.Response:
+            return await client.post(
+                _URL.format(model=model), json=body, headers={"x-goog-api-key": key}
+            )
+
+        try:
+            r = await call(GEMINI_MODEL)
+            failed = r.status_code if r.status_code in (429, 500, 503) else None
+        except httpx.TimeoutException:
+            failed = "timeout"
+        if failed:
+            logger.warning("%s failed (%s), retrying with %s", GEMINI_MODEL, failed, FALLBACK_MODEL)
+            r = await call(FALLBACK_MODEL)
     r.raise_for_status()
     try:
         return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()

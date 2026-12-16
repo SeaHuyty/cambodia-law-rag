@@ -34,9 +34,11 @@ async def read_health():
     return {"status": "healthy"}
 
 
-STATIC_DIR = Path(__file__).parent / "static"
+# Vue build output: run `npm run build` in app/web.
+STATIC_DIR = Path(__file__).parent / "web" / "dist"
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR, html=True), name="static")
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR, html=True), name="static")
 
 @app.get("/", include_in_schema=False)
 async def index():

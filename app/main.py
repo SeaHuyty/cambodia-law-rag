@@ -13,7 +13,6 @@ from app.engine.embedding import get_model
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Load heavy resources once at startup instead of on the first request.
     get_model()
     load_index()
     yield

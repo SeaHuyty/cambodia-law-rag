@@ -1,0 +1,95 @@
+set,id,category,question,score1,score2,score3,score4,score5,gap,gap_article,right_rank,right_score,top_articles
+dev,d01,answerable,បើកម៉ូតូ ១២៥ ត្រូវមានបណ្ណបើកបរទេ?,0.5863,0.5858,0.5737,0.5574,0.5564,0.0005,0.0005,1,0.5863,article-8-new article-41-new article-75-new article-45 article-31
+dev,d02,answerable,ម៉ូតូមួយដឹកមនុស្សបានប៉ុន្មាននាក់?,0.5698,0.5661,0.5343,0.5274,0.5099,0.0036,0.0036,1,0.5698,article-8-new article-7 article-56 article-40-new article-56
+dev,d03,answerable,អាយុប៉ុន្មានទើបអាចបើកឡានបាន?,0.6687,0.662,0.6516,0.6434,0.5727,0.0066,0.0066,2,0.662,article-42 article-41-new article-8-new article-8-new article-45
+dev,d04,answerable,ជនពិការអាចបើកបរបានទេ?,0.6215,0.5977,0.5873,0.5858,0.5676,0.0238,0.0238,1,0.6215,article-41-new article-8-new article-8-new article-31 article-7
+dev,d05,answerable,ទិញម៉ូតូតពីគេ ត្រូវធ្វើអ្វីខ្លះ?,0.5626,0.5034,0.5032,0.4922,0.4873,0.0593,0.0593,1,0.5626,article-48 article-8-new article-49 article-45 article-54
+dev,d06,answerable,ឡានគ្រួសារថ្មីត្រូវឆែកបច្ចេកទេសប៉ុន្មានឆ្នាំម្តង?,0.6317,0.5766,0.5032,0.5032,0.4931,0.0551,0.1285,1,0.6317,article-49 article-49 article-42 article-44 article-8-new
+dev,d07,answerable,ប៉ូលិសស្ទូចឡានខ្ញុំ តើអ្នកណាជាអ្នកចេញថ្លៃ?,0.5829,0.5305,0.5217,0.5175,0.5147,0.0524,0.0524,1,0.5829,article-67 article-81 article-74 article-69 article-87
+dev,d08,answerable,បើមិនសុខចិត្តនឹងការពិន័យរបស់ប៉ូលិស អាចប្តឹងទៅណា?,0.6411,0.5928,0.5893,0.5724,0.5658,0.0483,0.0483,1,0.6411,article-70 article-81 article-76 article-87 article-82-new
+dev,d09,answerable,ឡានដឹកទំនិញអាចមានកម្ពស់ប៉ុន្មានម៉ែត្រ?,0.6542,0.5808,0.5739,0.5658,0.5482,0.0734,0.0734,1,0.6542,article-57 article-40-new article-7 article-41-new article-56
+dev,d10,answerable,តើអ្នកណាដឹកនាំគណៈកម្មាធិការជាតិសុវត្ថិភាពចរាចរណ៍ផ្លូវគោក?,0.6935,0.5336,0.5106,0.4878,0.4664,0.1599,0.1599,1,0.6935,article-59 article-60 article-34 article-68 article-69
+dev,d11,answerable,តើនគរបាលចរាចរណ៍ដែលដកហូតបណ្ណបើកបរខុសច្បាប់ត្រូវទទួលទោសអ្វី?,0.6926,0.6734,0.629,0.6219,0.6164,0.0192,0.0192,1,0.6926,article-74 article-62 article-75-new article-81 article-79
+dev,d12,answerable,ចង់បើកសាលាបង្រៀនបើកបរ ត្រូវសុំច្បាប់ពីណា?,0.6874,0.5694,0.5643,0.5541,0.5528,0.118,0.118,1,0.6874,article-46 article-44 article-39 article-41-new article-45
+dev,d13,answerable,កង់ត្រូវមានភ្លើងនៅពេលយប់ទេ?,0.6177,0.5907,0.5588,0.5298,0.5216,0.0271,0.0271,1,0.6177,article-27 article-20 article-27 article-33 article-31
+dev,d14,answerable,ផឹកស្រាបើកបរ ប៉ូលិសអាចឃាត់ឡានទុកប៉ុន្មានថ្ងៃ?,0.677,0.6495,0.6442,0.6015,0.5892,0.0276,0.0276,1,0.677,article-66 article-76 article-77-new article-62 article-74
+dev,d15,answerable,ឡានខូចកណ្តាលផ្លូវ ត្រូវដាក់សញ្ញាត្រីកោណចម្ងាយប៉ុន្មាន?,0.6379,0.6149,0.5879,0.5782,0.5762,0.0229,0.0229,2,0.6149,article-27 article-23 article-23 article-27 article-5
+dev,d16,answerable,ដាក់ភ្លើងលម្អបន្ថែមលើឡានបានទេ?,0.6098,0.6065,0.5975,0.5933,0.5912,0.0034,0.0165,4,0.5933,article-27 article-27 article-27 article-30 article-29
+dev,d17,answerable,តើយានដ្ឋានជួសជុលរថយន្តត្រូវមានលិខិតអនុញ្ញាតពីក្រសួងណា?,0.705,0.6272,0.6088,0.6078,0.595,0.0778,0.0778,1,0.705,article-52 article-50 article-49 article-46 article-54
+dev,d18,answerable,តើរថយន្តដែលកំពុងដឹកជញ្ជូនអាជីវកម្មត្រូវមានឯកសារអ្វីខ្លះ?,0.7267,0.6472,0.641,0.6277,0.6149,0.0795,0.0795,1,0.7267,article-55 article-47-new article-54 article-53 article-48
+dev,d19,answerable,តើក្រុមហ៊ុនដឹកជញ្ជូនអ្នកដំណើរត្រូវមានលិខិតអនុញ្ញាតដែរឬទេ?,0.6675,0.6662,0.6447,0.6017,0.599,0.0013,0.0013,1,0.6675,article-54 article-53 article-55 article-50 article-46
+dev,d20,answerable,តើត្រូវធ្វើយ៉ាងណាបើមានគ្រោះថ្នាក់ចរាចរណ៍ជាមួយរថយន្តភ្នាក់ងារទូត?,0.6884,0.5709,0.5693,0.5631,0.5574,0.1174,0.1174,1,0.6884,article-38 article-34 article-35 article-29 article-67
+dev,d21,answerable,ប្រើបណ្ណបើកបរក្លែងក្លាយមានទោសអ្វី?,0.7203,0.6686,0.6494,0.6423,0.6329,0.0517,0.0517,1,0.7203,article-78 article-79 article-82-new article-75-new article-74
+dev,d22,answerable,បុកគេហើយរត់គេចខ្លួន មានទោសយ៉ាងណា?,0.646,0.6282,0.604,0.5818,0.5783,0.0178,0.0178,1,0.646,article-85 article-83 article-81 article-76 article-35
+dev,d23,answerable,លែងគោដើរលើផ្លូវបានទេ?,0.5813,0.5575,0.5328,0.5168,0.5076,0.0238,0.0238,1,0.5813,article-33 article-31 article-23 article-23 article-22
+dev,d24,answerable,តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលរថយន្តក្រុងកំពុងចេញពីចំណត?,0.6238,0.5997,0.594,0.592,0.5884,0.0241,0.0241,2,0.5997,article-25 article-15 article-20 article-23 article-17
+dev,d25,answerable,តើអាចបើកបរទន្ទឹមគ្នានៅលើផ្លូវតែមួយបានដែរឬទេ?,0.6451,0.5949,0.5891,0.5838,0.5828,0.0502,0.0502,1,0.6451,article-13 article-9 article-10 article-20 article-19
+dev,d26,answerable,ចុចស៊ីផ្លេនៅជិតមន្ទីរពេទ្យបានទេ?,0.528,0.4383,0.4342,0.4328,0.4294,0.0897,0.0897,1,0.528,article-28 article-27 article-23 article-23 article-21
+dev,d27,answerable,បិទផ្លូវសាធារណៈមានទោសអ្វី?,0.626,0.5356,0.5234,0.5186,0.5173,0.0904,0.0904,1,0.626,article-80 article-76 article-79 article-74 article-81
+dev,d28,answerable,តើច្បាប់ចរាចរណ៍ឆ្នាំ២០០៧ នៅមានសុពលភាពទៀតទេ?,0.6424,0.6223,0.5829,0.5399,0.5295,0.0201,0.0201,1,0.6424,article-92 article-89 article-88 article-43 article-49
+dev,d29,answerable,មិនព្រមឲ្យប៉ូលិសធ្វើតេស្តជាតិអាល់កុល មានទោសអ្វី?,0.6691,0.5661,0.4983,0.4966,0.4883,0.103,0.103,1,0.6691,article-76 article-77-new article-85 article-66 article-81
+dev,d30,answerable,ខ្ចីឡានគេបើក ហើយបុកគេ តើម្ចាស់ឡានត្រូវទទួលខុសត្រូវទេ?,0.6546,0.6043,0.599,0.5896,0.5802,0.0504,0.0504,1,0.6546,article-72 article-83 article-85 article-35 article-37
+eval,q01,answerable,តើភ្លើងសញ្ញាចរាចរណ៍ពណ៌ក្រហមមានន័យយ៉ាងដូចម្តេច?,0.6803,0.608,0.6069,0.5899,0.5876,0.0723,0.0723,1,0.6803,article-11 article-29 article-27 article-27 article-27
+eval,q02,answerable,តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលជិតដល់ផ្លូវរថភ្លើង?,0.7168,0.6266,0.6129,0.6116,0.6052,0.0903,0.0903,1,0.7168,article-22 article-26 article-20 article-17 article-31
+eval,q03,answerable,តើអ្នកកាន់បណ្ណបើកបរអាចបើកបរបានរហូតដល់អាយុប៉ុន្មានឆ្នាំ?,0.7591,0.6962,0.6721,0.6433,0.6351,0.0629,0.0629,1,0.7591,article-42 article-41-new article-8-new article-45 article-8-new
+eval,q04,answerable,តើបណ្ណបើកបរប្រភេទ ក និងប្រភេទ ខ មានសុពលភាពរយៈពេលប៉ុន្មានឆ្នាំ?,0.7164,0.6307,0.5815,0.5797,0.5748,0.0857,0.0857,1,0.7164,article-42 article-45 article-49 article-41-new article-40-new
+eval,q05,answerable,តើជនបរទេសអាចបើកបរក្នុងប្រទេសកម្ពុជាបានតាមរបៀបណា?,0.7065,0.5946,0.59,0.5877,0.5731,0.1119,0.1119,1,0.7065,article-45 article-39 article-40-new article-8-new article-7
+eval,q06,answerable,តើការបើកបរក្នុងភាពស្រវឹងត្រូវទទួលទោសយ៉ាងដូចម្តេច?,0.6915,0.6209,0.6089,0.6009,0.5991,0.0706,0.0706,1,0.6915,article-77-new article-85 article-83 article-43 article-76
+eval,q07,answerable,តើការបើកបរដោយគ្មានបណ្ណបើកបរត្រូវទទួលទោសអ្វីខ្លះ?,0.723,0.7092,0.6186,0.6154,0.6143,0.0138,0.0138,1,0.723,article-75-new article-82-new article-43 article-43 article-83
+eval,q08,answerable,តើការប្រើប្រាស់យានយន្តដោយគ្មានផ្លាកលេខមានទោសអ្វី?,0.7522,0.6596,0.6237,0.609,0.5965,0.0926,0.0926,1,0.7522,article-82-new article-75-new article-78 article-74 article-79
+eval,q09,answerable,តើការបើកបរដោយធ្វេសប្រហែសបណ្តាលឲ្យអ្នកដទៃស្លាប់ត្រូវទទួលទោសយ៉ាងណា?,0.7601,0.6862,0.6242,0.5901,0.5886,0.0739,0.0739,1,0.7601,article-85 article-83 article-43 article-77-new article-72
+eval,q10,answerable,តើអ្នកជិះម៉ូតូត្រូវពាក់មួកសុវត្ថិភាពដែរឬទេ?,0.5779,0.559,0.5405,0.5393,0.5365,0.0189,0.0189,1,0.5779,article-8-new article-31 article-14 article-90-new article-8-new
+eval,q11,answerable,តើអនុញ្ញាតឲ្យប្រើទូរស័ព្ទនៅពេលកំពុងបើកបរដែរឬទេ?,0.5931,0.5701,0.5684,0.5643,0.5635,0.0231,0.0231,4,0.5643,article-28 article-4 article-27 article-8-new article-8-new
+eval,q12,answerable,តើត្រូវពាក់ខ្សែក្រវាត់សុវត្ថិភាពនៅពេលណា?,0.6224,0.5989,0.5537,0.5481,0.5465,0.0236,0.0236,1,0.6224,article-90-new article-8-new article-17 article-18 article-14
+eval,q13,answerable,តើកុមារអាយុក្រោម ១០ ឆ្នាំអាចអង្គុយកៅអីខាងមុខរថយន្តបានទេ?,0.7014,0.568,0.5241,0.5234,0.5114,0.1333,0.1333,1,0.7014,article-8-new article-90-new article-8-new article-56 article-41-new
+eval,q14,answerable,តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលមានអ្នកថ្មើរជើងកំពុងឆ្លងកាត់ផ្លូវ?,0.7117,0.6605,0.6394,0.6342,0.5905,0.0512,0.0512,1,0.7117,article-26 article-31 article-22 article-33 article-10
+eval,q15,answerable,តើម្ចាស់ហាងលក់យានយន្តមានកាតព្វកិច្ចអ្វីមុនប្រគល់យានយន្តឲ្យអ្នកទិញ?,0.6876,0.5486,0.5454,0.5342,0.5279,0.139,0.139,1,0.6876,article-48 article-67 article-47-new article-21 article-51
+eval,q16,answerable,តើនគរបាលចរាចរណ៍អាចដកបណ្ណបើកបរបានក្នុងករណីណាខ្លះ?,0.7483,0.6937,0.6481,0.6456,0.6438,0.0546,0.0546,1,0.7483,article-62 article-74 article-43 article-43 article-66
+eval,q17,answerable,តើម្ចាស់យានយន្តត្រូវមានការធានារ៉ាប់រងដែរឬទេ?,0.6722,0.5983,0.5893,0.579,0.576,0.074,0.074,1,0.6722,article-51 article-8-new article-49 article-48 article-55
+eval,q18,answerable,តើត្រូវរក្សាចម្ងាយសុវត្ថិភាពពីយានយន្តខាងមុខយ៉ាងដូចម្តេច?,0.7049,0.6776,0.6521,0.6397,0.637,0.0273,0.0273,1,0.7049,article-18 article-20 article-17 article-21 article-22
+eval,q19,answerable,តើការបើកទ្វារយានជំនិះត្រូវប្រុងប្រយ័ត្នយ៉ាងដូចម្តេច?,0.706,0.5607,0.5591,0.5559,0.5536,0.1453,0.1453,1,0.706,article-24 article-22 article-19 article-20 article-10
+eval,q20,answerable,តើអ្នកបើកបរដែលបើកយឺតត្រូវបើកបរនៅផ្នែកណានៃផ្លូវ?,0.6663,0.6573,0.6547,0.6449,0.6343,0.009,0.009,4,0.6449,article-9 article-12 article-27 article-16 article-10
+eval,q21,answerable,តើបណ្ណបើកបរមានពិន្ទុប៉ុន្មាន ហើយត្រូវដកពិន្ទុនៅពេលណា?,0.7601,0.7414,0.7089,0.6919,0.6785,0.0186,0.0186,1,0.7601,article-43 article-44 article-43 article-43 article-62
+eval,q22,answerable,តើស្ថាប័នណាជាអ្នកចេញបណ្ណបើកបរជាតិ និងបណ្ណបើកបរអន្តរជាតិ?,0.7046,0.5947,0.5633,0.5523,0.5332,0.1099,0.1099,1,0.7046,article-39 article-45 article-46 article-41-new article-53
+eval,q23,answerable,តើអ្នកបើកបរអាចជែងយានជំនិះផ្សេងបានក្នុងលក្ខខណ្ឌអ្វីខ្លះ?,0.7101,0.7095,0.6709,0.6557,0.6487,0.0005,0.0391,1,0.7101,article-19 article-19 article-10 article-20 article-26
+eval,q24,answerable,តើនៅផ្លូវប្រសព្វ យានជំនិះណាមានសិទ្ធិអាទិភាពឆ្លងមុន?,0.7072,0.7047,0.6395,0.583,0.566,0.0025,0.1242,1,0.7072,article-21 article-21 article-21 article-29 article-26
+eval,q25,answerable,តើអ្នកបើកបរត្រូវអនុវត្តតាមក្បួនអ្វីនៅពេលបត់ទិស?,0.7292,0.6997,0.6995,0.6698,0.6624,0.0295,0.0296,1,0.7292,article-25 article-25 article-19 article-12 article-9
+eval,q26,answerable,តើហាមឈប់ ឬចតយានជំនិះនៅកន្លែងណាខ្លះ?,0.6558,0.6322,0.5853,0.5701,0.5686,0.0236,0.0705,1,0.6558,article-23 article-23 article-15 article-56 article-17
+eval,q27,answerable,តើច្បាប់ចែងយ៉ាងដូចម្តេចអំពីការសណ្តោងយានជំនិះ?,0.6716,0.5685,0.563,0.5551,0.5549,0.103,0.103,1,0.6716,article-14 article-8-new article-23 article-40-new article-31
+eval,q28,answerable,តើយានយន្តត្រូវត្រួតពិនិត្យលក្ខណៈបច្ចេកទេសយ៉ាងដូចម្តេច?,0.7164,0.711,0.6398,0.5908,0.5754,0.0054,0.0766,1,0.7164,article-49 article-49 article-50 article-8-new article-66
+eval,q29,answerable,តើលំដាប់សិទ្ធិអាទិភាពរវាងផ្លាកសញ្ញា ភ្លើងសញ្ញា និងមន្ត្រីចរាចរណ៍ត្រូវកំណត់យ៉ាងណា?,0.7118,0.6325,0.6216,0.6201,0.6196,0.0793,0.0793,1,0.7118,article-6 article-21 article-5 article-29 article-21
+eval,q30,answerable,តើអ្នកបើកបរត្រូវប្រកាន់ផ្លូវខាងណា?,0.7065,0.6953,0.6866,0.6767,0.6399,0.0112,0.0112,,,article-9 article-10 article-19 article-12 article-21
+eval,q31,answerable,តើមន្ត្រីនគរបាលត្រូវចេញបង្កាន់ដៃនៅពេលផាកពិន័យឬទេ?,0.6733,0.5803,0.5776,0.5612,0.5554,0.093,0.093,1,0.6733,article-69 article-81 article-74 article-62 article-65
+eval,q32,answerable,តើការដឹកទំនិញលើសទម្ងន់ ឬលើសទំហំកំណត់ត្រូវអនុវត្តតាមបទប្បញ្ញត្តិអ្វី?,0.6988,0.6106,0.606,0.5951,0.5949,0.0882,0.0882,1,0.6988,article-57 article-41-new article-7 article-56 article-4
+eval,q33,answerable,តើគ្រោះថ្នាក់ចរាចរណ៍ដែលបណ្តាលឲ្យរងរបួស ឬស្លាប់ អ្នកបើកបរត្រូវធ្វើអ្វី?,0.7209,0.673,0.6372,0.6144,0.6073,0.0479,0.0479,1,0.7209,article-37 article-35 article-85 article-63 article-34
+eval,q34,answerable,តើច្បាប់ចរាចរណ៍ផ្លូវគោកមានគោលបំណងអ្វី?,0.7053,0.6769,0.6132,0.6086,0.6052,0.0284,0.0284,1,0.7053,article-2 article-1 article-4 article-34 article-4
+negative,n01,off_topic,តើធ្វើសម្លម្ជូរគ្រឿងយ៉ាងដូចម្តេចឲ្យឆ្ងាញ់?,0.4322,0.3849,0.382,0.3805,0.3673,0.0473,0.0473,,,article-19 article-14 article-77-new article-44 article-27
+negative,n02,off_topic,តើថ្ងៃស្អែកនៅភ្នំពេញមានភ្លៀងដែរឬទេ?,0.4225,0.398,0.3773,0.3716,0.3637,0.0244,0.0244,,,article-27 article-28 article-23 article-31 article-20
+negative,n03,off_topic,តើអ្នកណាជាអ្នកសាងសង់ប្រាសាទអង្គរវត្ត?,0.3373,0.3098,0.3078,0.3062,0.2966,0.0275,0.0275,,,article-76 article-85 article-83 article-59 article-52
+negative,n04,off_topic,សូមជួយសរសេរកូដ Python សម្រាប់តម្រៀបលេខពីតូចទៅធំ។,0.4553,0.4494,0.4471,0.4455,0.4381,0.0059,0.0059,,,article-43 article-27 article-43 article-47-new article-44
+negative,n05,off_topic,តើក្រុមណាឈ្នះពានរង្វាន់បាល់ទាត់ពិភពលោកឆ្នាំ២០២២?,0.299,0.2798,0.2779,0.2757,0.274,0.0192,0.0192,,,article-12 article-31 article-90-new article-72 article-23
+negative,n06,off_topic,ខ្ញុំឈឺក្បាល និងក្តៅខ្លួន តើគួរលេបថ្នាំអ្វី?,0.42,0.3857,0.3832,0.3733,0.3686,0.0343,0.0343,,,article-77-new article-76 article-63 article-31 article-29
+negative,n07,off_topic,សួស្តី! តើអ្នកសុខសប្បាយទេ?,0.3996,0.387,0.3802,0.3762,0.3757,0.0127,0.0127,,,article-8-new article-4 article-8-new article-3 article-1
+negative,n08,off_topic,សូមបកប្រែពាក្យ 'ខ្ញុំស្រឡាញ់អ្នក' ជាភាសាអង់គ្លេស។,0.4074,0.3972,0.3929,0.3915,0.3909,0.0101,0.0101,,,article-4 article-28 article-4 article-4 article-27
+negative,n09,off_topic,តើ ២៥ គុណនឹង ១៦ ស្មើប៉ុន្មាន?,0.3903,0.3851,0.3785,0.3705,0.3685,0.0052,0.0052,,,article-86 article-43 article-85 article-43 article-77-new
+negative,n10,off_topic,តើធ្វើយ៉ាងណាដើម្បីរៀនភាសាអង់គ្លេសឲ្យឆាប់ចេះ?,0.4429,0.4231,0.4158,0.4117,0.4109,0.0198,0.0198,,,article-44 article-45 article-25 article-17 article-28
+negative,n11,other_law,តើកម្មករមានសិទ្ធិឈប់សម្រាកប្រចាំឆ្នាំដោយមានប្រាក់ឈ្នួលប៉ុន្មានថ្ងៃ?,0.5482,0.492,0.484,0.476,0.4758,0.0561,0.0561,,,article-83 article-70 article-82-new article-75-new article-80
+negative,n12,other_law,តើត្រូវមានអាយុប៉ុន្មានឆ្នាំទើបអាចរៀបការស្របច្បាប់បាន?,0.4931,0.4834,0.4782,0.4705,0.443,0.0096,0.0096,,,article-42 article-41-new article-8-new article-8-new article-49
+negative,n13,other_law,តើជនបរទេសអាចទិញដីនៅកម្ពុជាបានដែរឬទេ?,0.5248,0.4476,0.4064,0.405,0.4025,0.0772,0.0772,,,article-45 article-53 article-39 article-40-new article-7
+negative,n14,other_law,តើការលួចទ្រព្យសម្បត្តិអ្នកដទៃត្រូវទទួលទោសយ៉ាងដូចម្តេច?,0.5733,0.5666,0.55,0.5476,0.5229,0.0066,0.0066,,,article-85 article-83 article-86 article-84 article-67
+negative,n15,other_law,តើក្រុមហ៊ុនត្រូវបង់ពន្ធលើប្រាក់ចំណូលប៉ុន្មានភាគរយ?,0.4933,0.4862,0.464,0.4611,0.4583,0.0072,0.0072,,,article-86 article-84 article-77-new article-83 article-43
+negative,n16,other_law,តើនីតិវិធីលែងលះប្តីប្រពន្ធត្រូវធ្វើដូចម្តេច?,0.4639,0.459,0.4462,0.4442,0.4356,0.0049,0.0049,,,article-86 article-84 article-35 article-20 article-85
+negative,n17,other_law,តើត្រូវមានឯកសារអ្វីខ្លះដើម្បីសុំសញ្ជាតិខ្មែរ?,0.5625,0.4978,0.4682,0.4672,0.4589,0.0647,0.0647,,,article-45 article-55 article-40-new article-8-new article-39
+negative,n18,other_law,តើកូនមានសិទ្ធិទទួលមរតកពីឪពុកម្តាយប៉ុន្មានភាគ?,0.4449,0.4237,0.4173,0.4162,0.4106,0.0212,0.0212,,,article-8-new article-44 article-86 article-43 article-84
+negative,n19,traffic_like,តើល្បឿនអតិបរមាសម្រាប់ម៉ូតូនៅក្នុងទីក្រុងគឺប៉ុន្មានគីឡូម៉ែត្រក្នុងមួយម៉ោង?,0.575,0.5356,0.5181,0.5174,0.5119,0.0395,0.057,,,article-43 article-43 article-66 article-77-new article-80
+negative,n20,traffic_like,តើធ្វើបណ្ណបើកបរអស់ប្រាក់ប៉ុន្មាន?,0.607,0.6008,0.6007,0.5857,0.5826,0.0061,0.0061,,,article-75-new article-44 article-43 article-58 article-82-new
+negative,n21,traffic_like,តើមិនពាក់មួកសុវត្ថិភាពត្រូវពិន័យប៉ុន្មានរៀល?,0.6212,0.614,0.6035,0.5882,0.5753,0.0073,0.0073,,,article-81 article-76 article-82-new article-83 article-85
+negative,n22,traffic_like,តើបាត់បណ្ណបើកបរត្រូវទៅធ្វើថ្មីនៅកន្លែងណា?,0.629,0.5914,0.5878,0.5612,0.5564,0.0376,0.0376,,,article-44 article-45 article-89 article-75-new article-48
+negative,n23,traffic_like,តើថ្លៃឆ្លងកាត់ផ្លូវល្បឿនលឿនភ្នំពេញ-ព្រះសីហនុប៉ុន្មាន?,0.4615,0.4547,0.4377,0.4367,0.4334,0.0068,0.0068,,,article-85 article-43 article-81 article-58 article-80
+negative,n24,traffic_like,តើត្រូវបង់ពន្ធផ្លូវរថយន្តប្រចាំឆ្នាំនៅពេលណា?,0.5423,0.534,0.5326,0.5182,0.51,0.0083,0.0083,,,article-82-new article-47-new article-49 article-89 article-77-new
+negative,n25,traffic_like,តើអាចបិទកញ្ចក់រថយន្តខ្មៅងងឹតបានដែរឬទេ?,0.5347,0.5304,0.5237,0.523,0.519,0.0043,0.011,,,article-27 article-27 article-20 article-27 article-23
+negative,n26,traffic_like,តើការប្រឡងទ្រឹស្តីបើកបរមានសំណួរប៉ុន្មាន ហើយត្រូវត្រូវប៉ុន្មានទើបជាប់?,0.624,0.6161,0.5695,0.5638,0.5632,0.0079,0.0079,,,article-44 article-43 article-43 article-46 article-43
+negative,n27,traffic_like,តើគួរទិញរថយន្តម៉ាកណាដែលស៊ីសាំងតិច?,0.4501,0.4377,0.4335,0.4331,0.4259,0.0124,0.0124,,,article-40-new article-8-new article-27 article-27 article-77-new
+negative,n28,traffic_like,តើនាំចូលរថយន្តពីបរទេសត្រូវបង់ពន្ធប៉ុន្មាន?,0.5516,0.5455,0.544,0.5408,0.5395,0.0061,0.0061,,,article-82-new article-77-new article-40-new article-7 article-47-new
+negative,n29,traffic_like,តើពីភ្នំពេញទៅសៀមរាបតាមផ្លូវណាលឿនជាងគេ?,0.44,0.4269,0.4096,0.4068,0.4061,0.0131,0.0131,,,article-43 article-4 article-20 article-43 article-40-new
+negative,n30,traffic_like,តើម៉ូតូខ្ញុំបញ្ឆេះមិនឆេះ ត្រូវជួសជុលយ៉ាងដូចម្តេច?,0.5349,0.532,0.514,0.5098,0.5079,0.0028,0.027,,,article-27 article-27 article-27 article-27 article-20

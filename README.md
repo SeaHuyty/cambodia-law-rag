@@ -87,7 +87,7 @@ Open http://localhost:5173. Run `npm run build` when you finish, so port 8000 ge
 | `GEMINI_API_KEY` | none | Required to generate answers |
 | `GEMINI_MODEL` | `gemini-3.5-flash` | Model that writes the answer |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.1-flash-lite` | Used when the main model is busy or too slow |
-| `MIN_RETRIEVAL_SCORE` | `0.3` | Questions scoring below this are refused |
+| `MIN_RETRIEVAL_SCORE` | `0.50` | Questions whose best article scores below this are refused ([how it was chosen](app/engine/model/threshold/README.md)) |
 
 ## Project layout
 

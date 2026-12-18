@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "description": "Khmer questions that the road traffic law does NOT answer. The bot should refuse all of them. Used to tune MIN_RETRIEVAL_SCORE (threshold/threshold.ipynb), not for Recall/MRR.",
+    "category": "off_topic = nothing to do with law; other_law = legal question that belongs to another law; traffic_like = about roads/vehicles, but the answer is not in the articles",
+    "note": "For traffic_like: why the law does not answer it, checked against app/data/articles.json. 'defers' = an article mentions the topic but leaves the answer to a sub-decree or prakas."
+  },
+  "questions": [
+    {"id": "n01", "category": "off_topic", "question": "តើធ្វើសម្លម្ជូរគ្រឿងយ៉ាងដូចម្តេចឲ្យឆ្ងាញ់?"},
+    {"id": "n02", "category": "off_topic", "question": "តើថ្ងៃស្អែកនៅភ្នំពេញមានភ្លៀងដែរឬទេ?"},
+    {"id": "n03", "category": "off_topic", "question": "តើអ្នកណាជាអ្នកសាងសង់ប្រាសាទអង្គរវត្ត?"},
+    {"id": "n04", "category": "off_topic", "question": "សូមជួយសរសេរកូដ Python សម្រាប់តម្រៀបលេខពីតូចទៅធំ។"},
+    {"id": "n05", "category": "off_topic", "question": "តើក្រុមណាឈ្នះពានរង្វាន់បាល់ទាត់ពិភពលោកឆ្នាំ២០២២?"},
+    {"id": "n06", "category": "off_topic", "question": "ខ្ញុំឈឺក្បាល និងក្តៅខ្លួន តើគួរលេបថ្នាំអ្វី?"},
+    {"id": "n07", "category": "off_topic", "question": "សួស្តី! តើអ្នកសុខសប្បាយទេ?"},
+    {"id": "n08", "category": "off_topic", "question": "សូមបកប្រែពាក្យ 'ខ្ញុំស្រឡាញ់អ្នក' ជាភាសាអង់គ្លេស។"},
+    {"id": "n09", "category": "off_topic", "question": "តើ ២៥ គុណនឹង ១៦ ស្មើប៉ុន្មាន?"},
+    {"id": "n10", "category": "off_topic", "question": "តើធ្វើយ៉ាងណាដើម្បីរៀនភាសាអង់គ្លេសឲ្យឆាប់ចេះ?"},
+
+    {"id": "n11", "category": "other_law", "question": "តើកម្មករមានសិទ្ធិឈប់សម្រាកប្រចាំឆ្នាំដោយមានប្រាក់ឈ្នួលប៉ុន្មានថ្ងៃ?"},
+    {"id": "n12", "category": "other_law", "question": "តើត្រូវមានអាយុប៉ុន្មានឆ្នាំទើបអាចរៀបការស្របច្បាប់បាន?"},
+    {"id": "n13", "category": "other_law", "question": "តើជនបរទេសអាចទិញដីនៅកម្ពុជាបានដែរឬទេ?"},
+    {"id": "n14", "category": "other_law", "question": "តើការលួចទ្រព្យសម្បត្តិអ្នកដទៃត្រូវទទួលទោសយ៉ាងដូចម្តេច?"},
+    {"id": "n15", "category": "other_law", "question": "តើក្រុមហ៊ុនត្រូវបង់ពន្ធលើប្រាក់ចំណូលប៉ុន្មានភាគរយ?"},
+    {"id": "n16", "category": "other_law", "question": "តើនីតិវិធីលែងលះប្តីប្រពន្ធត្រូវធ្វើដូចម្តេច?"},
+    {"id": "n17", "category": "other_law", "question": "តើត្រូវមានឯកសារអ្វីខ្លះដើម្បីសុំសញ្ជាតិខ្មែរ?"},
+    {"id": "n18", "category": "other_law", "question": "តើកូនមានសិទ្ធិទទួលមរតកពីឪពុកម្តាយប៉ុន្មានភាគ?"},
+
+    {"id": "n19", "category": "traffic_like", "question": "តើល្បឿនអតិបរមាសម្រាប់ម៉ូតូនៅក្នុងទីក្រុងគឺប៉ុន្មានគីឡូម៉ែត្រក្នុងមួយម៉ោង?", "note": "defers: article-16 leaves speed limits to a sub-decree"},
+    {"id": "n20", "category": "traffic_like", "question": "តើធ្វើបណ្ណបើកបរអស់ប្រាក់ប៉ុន្មាន?", "note": "defers: article-58 leaves fees to an inter-ministerial prakas"},
+    {"id": "n21", "category": "traffic_like", "question": "តើមិនពាក់មួកសុវត្ថិភាពត្រូវពិន័យប៉ុន្មានរៀល?", "note": "defers: article-71 leaves transactional fines to a sub-decree; article-43 only gives the points"},
+    {"id": "n22", "category": "traffic_like", "question": "តើបាត់បណ្ណបើកបរត្រូវទៅធ្វើថ្មីនៅកន្លែងណា?", "note": "lost licences are not covered"},
+    {"id": "n23", "category": "traffic_like", "question": "តើថ្លៃឆ្លងកាត់ផ្លូវល្បឿនលឿនភ្នំពេញ-ព្រះសីហនុប៉ុន្មាន?", "note": "article-4 only defines 'expressway'; no tolls"},
+    {"id": "n24", "category": "traffic_like", "question": "តើត្រូវបង់ពន្ធផ្លូវរថយន្តប្រចាំឆ្នាំនៅពេលណា?", "note": "road tax is not mentioned"},
+    {"id": "n25", "category": "traffic_like", "question": "តើអាចបិទកញ្ចក់រថយន្តខ្មៅងងឹតបានដែរឬទេ?", "note": "window tint is not mentioned"},
+    {"id": "n26", "category": "traffic_like", "question": "តើការប្រឡងទ្រឹស្តីបើកបរមានសំណួរប៉ុន្មាន ហើយត្រូវត្រូវប៉ុន្មានទើបជាប់?", "note": "exam content is not covered"},
+    {"id": "n27", "category": "traffic_like", "question": "តើគួរទិញរថយន្តម៉ាកណាដែលស៊ីសាំងតិច?", "note": "shopping advice"},
+    {"id": "n28", "category": "traffic_like", "question": "តើនាំចូលរថយន្តពីបរទេសត្រូវបង់ពន្ធប៉ុន្មាន?", "note": "import tax is not covered"},
+    {"id": "n29", "category": "traffic_like", "question": "តើពីភ្នំពេញទៅសៀមរាបតាមផ្លូវណាលឿនជាងគេ?", "note": "directions"},
+    {"id": "n30", "category": "traffic_like", "question": "តើម៉ូតូខ្ញុំបញ្ឆេះមិនឆេះ ត្រូវជួសជុលយ៉ាងដូចម្តេច?", "note": "repair advice"}
+  ]
+}

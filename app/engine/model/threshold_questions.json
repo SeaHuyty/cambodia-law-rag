@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "description": "Answerable Khmer questions used only to CHOOSE the retrieval threshold, so that eval_questions.json stays a held-out check. Same format as eval_questions.json, no shared questions. Half are short or informal, the way users type.",
+    "rule": "Do not train on these (training pairs go in train_questions.json) and do not merge them into eval_questions.json."
+  },
+  "questions": [
+    {"id": "d01", "question": "បើកម៉ូតូ ១២៥ ត្រូវមានបណ្ណបើកបរទេ?", "relevant_ids": ["article-8-new"]},
+    {"id": "d02", "question": "ម៉ូតូមួយដឹកមនុស្សបានប៉ុន្មាននាក់?", "relevant_ids": ["article-8-new"]},
+    {"id": "d03", "question": "អាយុប៉ុន្មានទើបអាចបើកឡានបាន?", "relevant_ids": ["article-41-new"]},
+    {"id": "d04", "question": "ជនពិការអាចបើកបរបានទេ?", "relevant_ids": ["article-41-new"]},
+    {"id": "d05", "question": "ទិញម៉ូតូតពីគេ ត្រូវធ្វើអ្វីខ្លះ?", "relevant_ids": ["article-48"]},
+    {"id": "d06", "question": "ឡានគ្រួសារថ្មីត្រូវឆែកបច្ចេកទេសប៉ុន្មានឆ្នាំម្តង?", "relevant_ids": ["article-49"]},
+    {"id": "d07", "question": "ប៉ូលិសស្ទូចឡានខ្ញុំ តើអ្នកណាជាអ្នកចេញថ្លៃ?", "relevant_ids": ["article-67"]},
+    {"id": "d08", "question": "បើមិនសុខចិត្តនឹងការពិន័យរបស់ប៉ូលិស អាចប្តឹងទៅណា?", "relevant_ids": ["article-70"]},
+    {"id": "d09", "question": "ឡានដឹកទំនិញអាចមានកម្ពស់ប៉ុន្មានម៉ែត្រ?", "relevant_ids": ["article-57"]},
+    {"id": "d10", "question": "តើអ្នកណាដឹកនាំគណៈកម្មាធិការជាតិសុវត្ថិភាពចរាចរណ៍ផ្លូវគោក?", "relevant_ids": ["article-59"]},
+    {"id": "d11", "question": "តើនគរបាលចរាចរណ៍ដែលដកហូតបណ្ណបើកបរខុសច្បាប់ត្រូវទទួលទោសអ្វី?", "relevant_ids": ["article-74"]},
+    {"id": "d12", "question": "ចង់បើកសាលាបង្រៀនបើកបរ ត្រូវសុំច្បាប់ពីណា?", "relevant_ids": ["article-46"]},
+    {"id": "d13", "question": "កង់ត្រូវមានភ្លើងនៅពេលយប់ទេ?", "relevant_ids": ["article-27"]},
+    {"id": "d14", "question": "ផឹកស្រាបើកបរ ប៉ូលិសអាចឃាត់ឡានទុកប៉ុន្មានថ្ងៃ?", "relevant_ids": ["article-66"]},
+    {"id": "d15", "question": "ឡានខូចកណ្តាលផ្លូវ ត្រូវដាក់សញ្ញាត្រីកោណចម្ងាយប៉ុន្មាន?", "relevant_ids": ["article-23"]},
+    {"id": "d16", "question": "ដាក់ភ្លើងលម្អបន្ថែមលើឡានបានទេ?", "relevant_ids": ["article-30"]},
+    {"id": "d17", "question": "តើយានដ្ឋានជួសជុលរថយន្តត្រូវមានលិខិតអនុញ្ញាតពីក្រសួងណា?", "relevant_ids": ["article-52"]},
+    {"id": "d18", "question": "តើរថយន្តដែលកំពុងដឹកជញ្ជូនអាជីវកម្មត្រូវមានឯកសារអ្វីខ្លះ?", "relevant_ids": ["article-55"]},
+    {"id": "d19", "question": "តើក្រុមហ៊ុនដឹកជញ្ជូនអ្នកដំណើរត្រូវមានលិខិតអនុញ្ញាតដែរឬទេ?", "relevant_ids": ["article-53", "article-54"]},
+    {"id": "d20", "question": "តើត្រូវធ្វើយ៉ាងណាបើមានគ្រោះថ្នាក់ចរាចរណ៍ជាមួយរថយន្តភ្នាក់ងារទូត?", "relevant_ids": ["article-38"]},
+    {"id": "d21", "question": "ប្រើបណ្ណបើកបរក្លែងក្លាយមានទោសអ្វី?", "relevant_ids": ["article-78"]},
+    {"id": "d22", "question": "បុកគេហើយរត់គេចខ្លួន មានទោសយ៉ាងណា?", "relevant_ids": ["article-83", "article-85"]},
+    {"id": "d23", "question": "លែងគោដើរលើផ្លូវបានទេ?", "relevant_ids": ["article-33"]},
+    {"id": "d24", "question": "តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលរថយន្តក្រុងកំពុងចេញពីចំណត?", "relevant_ids": ["article-15"]},
+    {"id": "d25", "question": "តើអាចបើកបរទន្ទឹមគ្នានៅលើផ្លូវតែមួយបានដែរឬទេ?", "relevant_ids": ["article-13"]},
+    {"id": "d26", "question": "ចុចស៊ីផ្លេនៅជិតមន្ទីរពេទ្យបានទេ?", "relevant_ids": ["article-28"]},
+    {"id": "d27", "question": "បិទផ្លូវសាធារណៈមានទោសអ្វី?", "relevant_ids": ["article-80"]},
+    {"id": "d28", "question": "តើច្បាប់ចរាចរណ៍ឆ្នាំ២០០៧ នៅមានសុពលភាពទៀតទេ?", "relevant_ids": ["article-92"]},
+    {"id": "d29", "question": "មិនព្រមឲ្យប៉ូលិសធ្វើតេស្តជាតិអាល់កុល មានទោសអ្វី?", "relevant_ids": ["article-76"]},
+    {"id": "d30", "question": "ខ្ចីឡានគេបើក ហើយបុកគេ តើម្ចាស់ឡានត្រូវទទួលខុសត្រូវទេ?", "relevant_ids": ["article-72"]}
+  ]
+}

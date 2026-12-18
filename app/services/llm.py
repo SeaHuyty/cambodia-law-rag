@@ -12,9 +12,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite")
 logger = logging.getLogger("uvicorn.error")
 
-# Below this top cosine score the question is treated as off-topic and Gemini is not called.
-# Not calibrated against eval_questions.json yet; tune it.
-MIN_SCORE = float(os.getenv("MIN_RETRIEVAL_SCORE", "0.3"))
+MIN_SCORE = float(os.getenv("MIN_RETRIEVAL_SCORE", "0.50"))
 
 _URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 

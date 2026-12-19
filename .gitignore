@@ -5,6 +5,7 @@ __pycache__/
 app/engine/model/*/vectors.npy
 app/engine/model/*/chunks.json
 app/engine/model/*/info.json
+app/engine/model/*/cache.npz
 
 # Vue frontend
 app/web/node_modules/

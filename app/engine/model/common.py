@@ -104,10 +104,18 @@ def _content_hash(chunks: list[dict]) -> str:
     return h.hexdigest()[:16]
 
 
-def _load_model(model_name: str, max_length: int, device: str | None = None):
+def _load_model(model_name: str, max_length: int, device: str | None = None,
+                trust_remote_code: bool = False, revision: str | None = None):
     from sentence_transformers import SentenceTransformer  # heavy import, keep lazy
 
-    model = SentenceTransformer(model_name, device=device)  # None = auto (cuda/mps/cpu)
+    # None = auto (cuda/mps/cpu). trust_remote_code runs code from the model repo: only
+    # enable it for models whose code you have read (e.g. gte-multilingual-base).
+    # sentence-transformers 3.4.x does not forward trust_remote_code to AutoConfig, so pass it
+    # through config_kwargs as well (otherwise custom-code models fail with "model type `gte`").
+    model = SentenceTransformer(
+        model_name, device=device, trust_remote_code=trust_remote_code, revision=revision,
+        config_kwargs={"trust_remote_code": trust_remote_code} if trust_remote_code else None,
+    )
     model.max_seq_length = max_length
     return model
 
@@ -122,6 +130,8 @@ def embed_chunks(
     batch_size: int = 16,
     device: str | None = None,
     force: bool = False,
+    trust_remote_code: bool = False,
+    revision: str | None = None,
 ) -> tuple[np.ndarray, dict]:
     """Embed chunks (or load the cache). Returns (vectors, info)."""
     out = HERE / name
@@ -136,7 +146,7 @@ def embed_chunks(
                 print(f"[cache] loaded {vectors.shape} from {vec_path}")
                 return vectors, info
 
-    model = _load_model(model_name, max_length, device)
+    model = _load_model(model_name, max_length, device, trust_remote_code, revision)
     t0 = time.time()
     vectors = model.encode(
         [passage_prefix + c["embed_text"] for c in chunks],
@@ -169,9 +179,10 @@ def embed_chunks(
 
 def embed_queries(
     model_name: str, questions: list[dict], *, query_prefix: str = "", max_length: int = 1024,
-    device: str | None = None,
+    device: str | None = None, trust_remote_code: bool = False,
+    revision: str | None = None,
 ) -> np.ndarray:
-    model = _load_model(model_name, max_length, device)
+    model = _load_model(model_name, max_length, device, trust_remote_code, revision)
     return model.encode(
         [query_prefix + q["question"] for q in questions],
         normalize_embeddings=True,
@@ -220,8 +231,27 @@ def evaluate(
     return {"metrics": metrics, "details": details}
 
 
+PERF_COLS = ["params_M", "ram_mb", "latency_ms_median", "latency_ms_p95"]
+
+
+def _read_results() -> list[dict]:
+    if not RESULTS_PATH.exists():
+        return []
+    with open(RESULTS_PATH, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _write_results(rows: list[dict]) -> None:
+    fields = ["name", "model_name", "dim", "n_chunks", "recall@1", "recall@3", "recall@5", "mrr",
+              "embed_seconds", *PERF_COLS, "chunking_version", "date"]
+    with open(RESULTS_PATH, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, restval="")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def append_result(info: dict, metrics: dict) -> None:
-    """Upsert one row per experiment name into results.csv."""
+    """Upsert one row per experiment name into results.csv (keeps any recorded perf columns)."""
     row = {
         "name": info["name"],
         "model_name": info["model_name"],
@@ -232,15 +262,23 @@ def append_result(info: dict, metrics: dict) -> None:
         "chunking_version": info["chunking_version"],
         "date": datetime.now().isoformat(timespec="seconds"),
     }
-    rows = []
-    if RESULTS_PATH.exists():
-        with open(RESULTS_PATH, encoding="utf-8", newline="") as f:
-            rows = [r for r in csv.DictReader(f) if r["name"] != row["name"]]
+    rows = _read_results()
+    for r in rows:
+        if r["name"] == row["name"]:
+            row.update({k: r[k] for k in PERF_COLS if r.get(k)})
+    rows = [r for r in rows if r["name"] != row["name"]]
     rows.append({k: str(v) for k, v in row.items()})
-    with open(RESULTS_PATH, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(row.keys()))
-        w.writeheader()
-        w.writerows(rows)
+    _write_results(rows)
+
+
+def record_perf(name: str, perf: dict) -> None:
+    """Store CPU latency / RAM / params for an existing results.csv row."""
+    rows = _read_results()
+    hit = [r for r in rows if r["name"] == name]
+    if not hit:
+        raise KeyError(f"no results.csv row named {name!r}; run the experiment first")
+    hit[0].update({k: str(perf[k]) for k in PERF_COLS})
+    _write_results(rows)
 
 
 def run_experiment(
@@ -255,13 +293,16 @@ def run_experiment(
     batch_size: int = 16,
     device: str | None = None,
     force: bool = False,
+    trust_remote_code: bool = False,
+    revision: str | None = None,
 ) -> dict:
     vectors, info = embed_chunks(
         name, model_name, chunks,
         passage_prefix=passage_prefix, max_length=max_length, batch_size=batch_size,
-        device=device, force=force,
+        device=device, force=force, trust_remote_code=trust_remote_code, revision=revision,
     )
-    qv = embed_queries(model_name, questions, query_prefix=query_prefix, max_length=max_length, device=device)
+    qv = embed_queries(model_name, questions, query_prefix=query_prefix, max_length=max_length,
+                       device=device, trust_remote_code=trust_remote_code, revision=revision)
     result = evaluate(vectors, chunks, qv, questions)
     append_result(info, result["metrics"])
     result["info"] = info

@@ -41,3 +41,4 @@ bge-m3-dim512,BAAI/bge-m3,512,115,0.9118,0.9412,0.9706,0.9373,,568,1511,207.8,28
 bge-m3-dim256,BAAI/bge-m3,256,115,0.9118,0.9706,0.9706,0.9336,,568,1511,207.8,284.1,v1-article-maxchars1500,2026-12-19T12:50:03
 gte-multilingual-base,Alibaba-NLP/gte-multilingual-base,768,115,0.8529,0.9118,0.9118,0.8905,58.32,305,1554,78.9,89.0,v1-article-maxchars1500,2026-12-19T12:50:49
 multilingual-e5-base,intfloat/multilingual-e5-base,768,115,0.5294,0.6765,0.6765,0.6214,63.15,278,637,60.7,65.4,v1-article-maxchars1500,2026-12-19T12:51:49
+gte-multilingual-base-ft,Alibaba-NLP/gte-multilingual-base (fine-tuned),768,115,0.9118,0.9118,0.9118,0.9216,55.83,305,1554,78.9,89.0,v1-article-maxchars1500,2026-12-19T13:24:23

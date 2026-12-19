@@ -113,10 +113,11 @@ def main():
     # ---- score exactly like the untuned model: same chunks, same eval set, same max_length ----
     path = str(out / "ft_model")
     vectors, info = common.embed_chunks(name, path, chunks, passage_prefix=pp, max_length=eval_len, batch_size=8,
-                                        device="cpu", force=True)
+                                        device="cpu", force=True, trust_remote_code=trc)
     res = {}
     for label, qs in (("eval", eval_q), ("dev", dev_q)):
-        qvec = common.embed_queries(path, qs, query_prefix=qp, max_length=eval_len, device="cpu")
+        qvec = common.embed_queries(path, qs, query_prefix=qp, max_length=eval_len, device="cpu",
+                                    trust_remote_code=trc)
         res[label] = common.evaluate(vectors, chunks, qvec, qs)
     info["model_name"] = f"{ckpt} (fine-tuned)"
     common.append_result(info, res["eval"]["metrics"])

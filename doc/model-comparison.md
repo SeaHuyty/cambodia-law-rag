@@ -143,6 +143,22 @@ Vectors were truncated (first d values, re-normalised) with no re-embedding. Not
 - **Caveat: the training questions cover the same articles the eval and dev questions ask about** (only the questions differ). The gain therefore shows that the model learns to match new wordings to these articles, not that it generalises to unseen articles. A stricter test would train without the eval and dev articles.
 - Fine-tuned bge-m3 was not run: training needs about 11 GB of memory, and only 7 GB was free.
 
+### Fine-tuning gte-multilingual-base (same recipe)
+
+Same data and settings as e5-base (learning rate 1e-5, 2 epochs, batch 8), except **training max length 256** instead of 512: the first run at 512 was killed (out of memory) after one step. Mean loss 0.30 then 0.16. Pinned revision `9bbca17d9273fd0d03d5725c7a4b0f6b45142062`, `trust_remote_code=True`.
+
+| | gte (untuned) | gte (fine-tuned) | e5-base (fine-tuned) | bge-m3 (untuned) |
+|---|---|---|---|---|
+| Eval Recall@1 | 0.853 | **0.912** | 0.882 | 0.912 |
+| Eval Recall@5 | 0.912 | 0.912 | **0.971** | **0.971** |
+| Eval MRR | 0.891 | 0.922 | 0.913 | **0.931** |
+| Dev MRR | 0.836 | 0.869 | 0.830 | **0.933** |
+| Query latency | 79 ms | 79 ms | 61 ms | 208 ms |
+
+- **Eval per question:** 4 improve, 1 gets worse (q11: rank 2 to 8), the rest unchanged. q11, q20 and q30 are still outside the top 5.
+- **Dev per question:** 4 improve, 2 get worse (d08, d15).
+- The gain is small (about 2 questions at Recall@1) and the same caveat applies: the training questions cover the eval and dev articles. Fine-tuned gte does not beat untuned bge-m3.
+
 ## 6b. Not done yet
 
 - **Fine-tuned bge-m3** (`bge-m3-ft`) is not done (memory). `multilingual-e5-base-ft` is done (section 6d).

@@ -10,3 +10,6 @@ app/engine/model/*/cache.npz
 # Vue frontend
 app/web/node_modules/
 app/web/dist/
+
+# fine-tuned model weights (large, regenerable)
+app/engine/model/*/ft_model/

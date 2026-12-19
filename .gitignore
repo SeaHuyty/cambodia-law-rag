@@ -6,6 +6,9 @@ app/engine/model/*/vectors.npy
 app/engine/model/*/chunks.json
 app/engine/model/*/info.json
 app/engine/model/*/cache.npz
+# cached Gemini responses and --limit runs of app/engine/evaluate.py
+app/engine/answer_eval/cache/
+app/engine/answer_eval/partial/
 
 # Vue frontend
 app/web/node_modules/

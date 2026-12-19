@@ -26,6 +26,9 @@ RESULTS_PATH = HERE / "results.csv"
 
 # Bump when build_chunks() changes, so stale caches are not reused.
 CHUNKING_VERSION = "v1-article-maxchars1500"
+# Version of the eval questions. Single source of truth: meta.eval_version in eval_questions.json.
+# Change the question set -> bump it there; results.csv rows from another eval_version are not comparable.
+LEGACY_EVAL_VERSION = "eval-v1-34q"  # rows written before eval_version existed
 MAX_CHARS = 1500
 
 _KH = str.maketrans("0123456789", "០១២៣៤៥៦៧៨៩")
@@ -38,6 +41,10 @@ def load_articles() -> list[dict]:
 
 def load_questions() -> list[dict]:
     return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["questions"]
+
+
+def eval_version() -> str:
+    return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["meta"]["eval_version"]
 
 
 def _split_long(text: str, max_chars: int) -> list[str]:
@@ -238,12 +245,15 @@ def _read_results() -> list[dict]:
     if not RESULTS_PATH.exists():
         return []
     with open(RESULTS_PATH, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:  # rows from before eval_version existed were scored on the 34-question set
+        r["eval_version"] = r.get("eval_version") or LEGACY_EVAL_VERSION
+    return rows
 
 
 def _write_results(rows: list[dict]) -> None:
     fields = ["name", "model_name", "dim", "n_chunks", "recall@1", "recall@3", "recall@5", "mrr",
-              "embed_seconds", *PERF_COLS, "chunking_version", "date"]
+              "embed_seconds", *PERF_COLS, "chunking_version", "eval_version", "date"]
     with open(RESULTS_PATH, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, restval="")
         w.writeheader()
@@ -251,7 +261,13 @@ def _write_results(rows: list[dict]) -> None:
 
 
 def append_result(info: dict, metrics: dict) -> None:
-    """Upsert one row per experiment name into results.csv (keeps any recorded perf columns)."""
+    """Upsert one row per (experiment name, eval_version) into results.csv.
+
+    Rows from other eval versions are kept as history but are not comparable with this one.
+    Perf columns (CPU latency, RAM, params) do not depend on the questions, so they are carried
+    over from an existing row of the same name.
+    """
+    ev = eval_version()
     row = {
         "name": info["name"],
         "model_name": info["model_name"],
@@ -260,24 +276,27 @@ def append_result(info: dict, metrics: dict) -> None:
         **metrics,
         "embed_seconds": info["embed_seconds"],
         "chunking_version": info["chunking_version"],
+        "eval_version": ev,
         "date": datetime.now().isoformat(timespec="seconds"),
     }
     rows = _read_results()
-    for r in rows:
-        if r["name"] == row["name"]:
-            row.update({k: r[k] for k in PERF_COLS if r.get(k)})
-    rows = [r for r in rows if r["name"] != row["name"]]
+    same_name = [r for r in rows if r["name"] == row["name"]]
+    same_name.sort(key=lambda r: r["eval_version"] == ev)  # prefer this version's row last (wins)
+    for r in same_name:
+        row.update({k: r[k] for k in PERF_COLS if r.get(k)})
+    rows = [r for r in rows if not (r["name"] == row["name"] and r["eval_version"] == ev)]
     rows.append({k: str(v) for k, v in row.items()})
     _write_results(rows)
 
 
 def record_perf(name: str, perf: dict) -> None:
-    """Store CPU latency / RAM / params for an existing results.csv row."""
+    """Store CPU latency / RAM / params on the results.csv row(s) of this name (all eval versions)."""
     rows = _read_results()
     hit = [r for r in rows if r["name"] == name]
     if not hit:
         raise KeyError(f"no results.csv row named {name!r}; run the experiment first")
-    hit[0].update({k: str(perf[k]) for k in PERF_COLS})
+    for r in hit:
+        r.update({k: str(perf[k]) for k in PERF_COLS})
     _write_results(rows)
 
 

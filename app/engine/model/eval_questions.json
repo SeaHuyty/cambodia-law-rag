@@ -1,42 +1,1263 @@
 {
-  "meta": {
-    "description": "Khmer questions with the article ids that answer them. A hit = any id in relevant_ids is retrieved.",
-    "id_format": "article-<n> or article-<n>-new (amended 'ថ្មី' version); ids match app/data/articles.json"
+ "meta": {
+  "eval_version": "eval-v2-120q",
+  "description": "Eval set v2: the 34 original questions (source v1, unchanged) plus new questions (source v2) so every chapter is covered. A hit = any id in relevant_ids is retrieved.",
+  "id_format": "article-<n> or article-<n>-new (amended 'ថ្មី' version); ids match app/data/articles.json",
+  "previous_version": "eval_questions_v1.json (34 questions, eval-v1-34q); its results.csv rows are kept with eval_version eval-v1-34q",
+  "written_by": "v2 questions drafted by Claude from the law text without running retrieval; labels NOT yet checked by a second person (see review_status).",
+  "review_status": "unreviewed",
+  "types": "everyday = informal driver wording; two-article = answer needs both ids; amended = involves a -new article; penalty = fines, prison or points; paraphrase = rewording of the article text"
+ },
+ "questions": [
+  {
+   "id": "q01",
+   "question": "តើភ្លើងសញ្ញាចរាចរណ៍ពណ៌ក្រហមមានន័យយ៉ាងដូចម្តេច?",
+   "relevant_ids": [
+    "article-11"
+   ],
+   "source": "v1"
   },
-  "questions": [
-    {"id": "q01", "question": "តើភ្លើងសញ្ញាចរាចរណ៍ពណ៌ក្រហមមានន័យយ៉ាងដូចម្តេច?", "relevant_ids": ["article-11"]},
-    {"id": "q02", "question": "តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលជិតដល់ផ្លូវរថភ្លើង?", "relevant_ids": ["article-22"]},
-    {"id": "q03", "question": "តើអ្នកកាន់បណ្ណបើកបរអាចបើកបរបានរហូតដល់អាយុប៉ុន្មានឆ្នាំ?", "relevant_ids": ["article-42"]},
-    {"id": "q04", "question": "តើបណ្ណបើកបរប្រភេទ ក និងប្រភេទ ខ មានសុពលភាពរយៈពេលប៉ុន្មានឆ្នាំ?", "relevant_ids": ["article-42"]},
-    {"id": "q05", "question": "តើជនបរទេសអាចបើកបរក្នុងប្រទេសកម្ពុជាបានតាមរបៀបណា?", "relevant_ids": ["article-45"]},
-    {"id": "q06", "question": "តើការបើកបរក្នុងភាពស្រវឹងត្រូវទទួលទោសយ៉ាងដូចម្តេច?", "relevant_ids": ["article-77-new"]},
-    {"id": "q07", "question": "តើការបើកបរដោយគ្មានបណ្ណបើកបរត្រូវទទួលទោសអ្វីខ្លះ?", "relevant_ids": ["article-75-new"]},
-    {"id": "q08", "question": "តើការប្រើប្រាស់យានយន្តដោយគ្មានផ្លាកលេខមានទោសអ្វី?", "relevant_ids": ["article-82-new"]},
-    {"id": "q09", "question": "តើការបើកបរដោយធ្វេសប្រហែសបណ្តាលឲ្យអ្នកដទៃស្លាប់ត្រូវទទួលទោសយ៉ាងណា?", "relevant_ids": ["article-85"]},
-    {"id": "q10", "question": "តើអ្នកជិះម៉ូតូត្រូវពាក់មួកសុវត្ថិភាពដែរឬទេ?", "relevant_ids": ["article-8-new"]},
-    {"id": "q11", "question": "តើអនុញ្ញាតឲ្យប្រើទូរស័ព្ទនៅពេលកំពុងបើកបរដែរឬទេ?", "relevant_ids": ["article-8-new"]},
-    {"id": "q12", "question": "តើត្រូវពាក់ខ្សែក្រវាត់សុវត្ថិភាពនៅពេលណា?", "relevant_ids": ["article-8-new", "article-90-new"]},
-    {"id": "q13", "question": "តើកុមារអាយុក្រោម ១០ ឆ្នាំអាចអង្គុយកៅអីខាងមុខរថយន្តបានទេ?", "relevant_ids": ["article-8-new"]},
-    {"id": "q14", "question": "តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលមានអ្នកថ្មើរជើងកំពុងឆ្លងកាត់ផ្លូវ?", "relevant_ids": ["article-26"]},
-    {"id": "q15", "question": "តើម្ចាស់ហាងលក់យានយន្តមានកាតព្វកិច្ចអ្វីមុនប្រគល់យានយន្តឲ្យអ្នកទិញ?", "relevant_ids": ["article-48"]},
-    {"id": "q16", "question": "តើនគរបាលចរាចរណ៍អាចដកបណ្ណបើកបរបានក្នុងករណីណាខ្លះ?", "relevant_ids": ["article-62"]},
-    {"id": "q17", "question": "តើម្ចាស់យានយន្តត្រូវមានការធានារ៉ាប់រងដែរឬទេ?", "relevant_ids": ["article-51"]},
-    {"id": "q18", "question": "តើត្រូវរក្សាចម្ងាយសុវត្ថិភាពពីយានយន្តខាងមុខយ៉ាងដូចម្តេច?", "relevant_ids": ["article-18"]},
-    {"id": "q19", "question": "តើការបើកទ្វារយានជំនិះត្រូវប្រុងប្រយ័ត្នយ៉ាងដូចម្តេច?", "relevant_ids": ["article-24"]},
-    {"id": "q20", "question": "តើអ្នកបើកបរដែលបើកយឺតត្រូវបើកបរនៅផ្នែកណានៃផ្លូវ?", "relevant_ids": ["article-16"]},
-    {"id": "q21", "question": "តើបណ្ណបើកបរមានពិន្ទុប៉ុន្មាន ហើយត្រូវដកពិន្ទុនៅពេលណា?", "relevant_ids": ["article-43", "article-44"]},
-    {"id": "q22", "question": "តើស្ថាប័នណាជាអ្នកចេញបណ្ណបើកបរជាតិ និងបណ្ណបើកបរអន្តរជាតិ?", "relevant_ids": ["article-39"]},
-    {"id": "q23", "question": "តើអ្នកបើកបរអាចជែងយានជំនិះផ្សេងបានក្នុងលក្ខខណ្ឌអ្វីខ្លះ?", "relevant_ids": ["article-19"]},
-    {"id": "q24", "question": "តើនៅផ្លូវប្រសព្វ យានជំនិះណាមានសិទ្ធិអាទិភាពឆ្លងមុន?", "relevant_ids": ["article-21"]},
-    {"id": "q25", "question": "តើអ្នកបើកបរត្រូវអនុវត្តតាមក្បួនអ្វីនៅពេលបត់ទិស?", "relevant_ids": ["article-25"]},
-    {"id": "q26", "question": "តើហាមឈប់ ឬចតយានជំនិះនៅកន្លែងណាខ្លះ?", "relevant_ids": ["article-23"]},
-    {"id": "q27", "question": "តើច្បាប់ចែងយ៉ាងដូចម្តេចអំពីការសណ្តោងយានជំនិះ?", "relevant_ids": ["article-14"]},
-    {"id": "q28", "question": "តើយានយន្តត្រូវត្រួតពិនិត្យលក្ខណៈបច្ចេកទេសយ៉ាងដូចម្តេច?", "relevant_ids": ["article-49"]},
-    {"id": "q29", "question": "តើលំដាប់សិទ្ធិអាទិភាពរវាងផ្លាកសញ្ញា ភ្លើងសញ្ញា និងមន្ត្រីចរាចរណ៍ត្រូវកំណត់យ៉ាងណា?", "relevant_ids": ["article-6"]},
-    {"id": "q30", "question": "តើអ្នកបើកបរត្រូវប្រកាន់ផ្លូវខាងណា?", "relevant_ids": ["article-7"]},
-    {"id": "q31", "question": "តើមន្ត្រីនគរបាលត្រូវចេញបង្កាន់ដៃនៅពេលផាកពិន័យឬទេ?", "relevant_ids": ["article-69"]},
-    {"id": "q32", "question": "តើការដឹកទំនិញលើសទម្ងន់ ឬលើសទំហំកំណត់ត្រូវអនុវត្តតាមបទប្បញ្ញត្តិអ្វី?", "relevant_ids": ["article-57"]},
-    {"id": "q33", "question": "តើគ្រោះថ្នាក់ចរាចរណ៍ដែលបណ្តាលឲ្យរងរបួស ឬស្លាប់ អ្នកបើកបរត្រូវធ្វើអ្វី?", "relevant_ids": ["article-35", "article-37"]},
-    {"id": "q34", "question": "តើច្បាប់ចរាចរណ៍ផ្លូវគោកមានគោលបំណងអ្វី?", "relevant_ids": ["article-1", "article-2"]}
-  ]
+  {
+   "id": "q02",
+   "question": "តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលជិតដល់ផ្លូវរថភ្លើង?",
+   "relevant_ids": [
+    "article-22"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q03",
+   "question": "តើអ្នកកាន់បណ្ណបើកបរអាចបើកបរបានរហូតដល់អាយុប៉ុន្មានឆ្នាំ?",
+   "relevant_ids": [
+    "article-42"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q04",
+   "question": "តើបណ្ណបើកបរប្រភេទ ក និងប្រភេទ ខ មានសុពលភាពរយៈពេលប៉ុន្មានឆ្នាំ?",
+   "relevant_ids": [
+    "article-42"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q05",
+   "question": "តើជនបរទេសអាចបើកបរក្នុងប្រទេសកម្ពុជាបានតាមរបៀបណា?",
+   "relevant_ids": [
+    "article-45"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q06",
+   "question": "តើការបើកបរក្នុងភាពស្រវឹងត្រូវទទួលទោសយ៉ាងដូចម្តេច?",
+   "relevant_ids": [
+    "article-77-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q07",
+   "question": "តើការបើកបរដោយគ្មានបណ្ណបើកបរត្រូវទទួលទោសអ្វីខ្លះ?",
+   "relevant_ids": [
+    "article-75-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q08",
+   "question": "តើការប្រើប្រាស់យានយន្តដោយគ្មានផ្លាកលេខមានទោសអ្វី?",
+   "relevant_ids": [
+    "article-82-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q09",
+   "question": "តើការបើកបរដោយធ្វេសប្រហែសបណ្តាលឲ្យអ្នកដទៃស្លាប់ត្រូវទទួលទោសយ៉ាងណា?",
+   "relevant_ids": [
+    "article-85"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q10",
+   "question": "តើអ្នកជិះម៉ូតូត្រូវពាក់មួកសុវត្ថិភាពដែរឬទេ?",
+   "relevant_ids": [
+    "article-8-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q11",
+   "question": "តើអនុញ្ញាតឲ្យប្រើទូរស័ព្ទនៅពេលកំពុងបើកបរដែរឬទេ?",
+   "relevant_ids": [
+    "article-8-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q12",
+   "question": "តើត្រូវពាក់ខ្សែក្រវាត់សុវត្ថិភាពនៅពេលណា?",
+   "relevant_ids": [
+    "article-8-new",
+    "article-90-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q13",
+   "question": "តើកុមារអាយុក្រោម ១០ ឆ្នាំអាចអង្គុយកៅអីខាងមុខរថយន្តបានទេ?",
+   "relevant_ids": [
+    "article-8-new"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q14",
+   "question": "តើអ្នកបើកបរត្រូវធ្វើអ្វីនៅពេលមានអ្នកថ្មើរជើងកំពុងឆ្លងកាត់ផ្លូវ?",
+   "relevant_ids": [
+    "article-26"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q15",
+   "question": "តើម្ចាស់ហាងលក់យានយន្តមានកាតព្វកិច្ចអ្វីមុនប្រគល់យានយន្តឲ្យអ្នកទិញ?",
+   "relevant_ids": [
+    "article-48"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q16",
+   "question": "តើនគរបាលចរាចរណ៍អាចដកបណ្ណបើកបរបានក្នុងករណីណាខ្លះ?",
+   "relevant_ids": [
+    "article-62"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q17",
+   "question": "តើម្ចាស់យានយន្តត្រូវមានការធានារ៉ាប់រងដែរឬទេ?",
+   "relevant_ids": [
+    "article-51"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q18",
+   "question": "តើត្រូវរក្សាចម្ងាយសុវត្ថិភាពពីយានយន្តខាងមុខយ៉ាងដូចម្តេច?",
+   "relevant_ids": [
+    "article-18"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q19",
+   "question": "តើការបើកទ្វារយានជំនិះត្រូវប្រុងប្រយ័ត្នយ៉ាងដូចម្តេច?",
+   "relevant_ids": [
+    "article-24"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q20",
+   "question": "តើអ្នកបើកបរដែលបើកយឺតត្រូវបើកបរនៅផ្នែកណានៃផ្លូវ?",
+   "relevant_ids": [
+    "article-16"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q21",
+   "question": "តើបណ្ណបើកបរមានពិន្ទុប៉ុន្មាន ហើយត្រូវដកពិន្ទុនៅពេលណា?",
+   "relevant_ids": [
+    "article-43",
+    "article-44"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q22",
+   "question": "តើស្ថាប័នណាជាអ្នកចេញបណ្ណបើកបរជាតិ និងបណ្ណបើកបរអន្តរជាតិ?",
+   "relevant_ids": [
+    "article-39"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q23",
+   "question": "តើអ្នកបើកបរអាចជែងយានជំនិះផ្សេងបានក្នុងលក្ខខណ្ឌអ្វីខ្លះ?",
+   "relevant_ids": [
+    "article-19"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q24",
+   "question": "តើនៅផ្លូវប្រសព្វ យានជំនិះណាមានសិទ្ធិអាទិភាពឆ្លងមុន?",
+   "relevant_ids": [
+    "article-21"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q25",
+   "question": "តើអ្នកបើកបរត្រូវអនុវត្តតាមក្បួនអ្វីនៅពេលបត់ទិស?",
+   "relevant_ids": [
+    "article-25"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q26",
+   "question": "តើហាមឈប់ ឬចតយានជំនិះនៅកន្លែងណាខ្លះ?",
+   "relevant_ids": [
+    "article-23"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q27",
+   "question": "តើច្បាប់ចែងយ៉ាងដូចម្តេចអំពីការសណ្តោងយានជំនិះ?",
+   "relevant_ids": [
+    "article-14"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q28",
+   "question": "តើយានយន្តត្រូវត្រួតពិនិត្យលក្ខណៈបច្ចេកទេសយ៉ាងដូចម្តេច?",
+   "relevant_ids": [
+    "article-49"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q29",
+   "question": "តើលំដាប់សិទ្ធិអាទិភាពរវាងផ្លាកសញ្ញា ភ្លើងសញ្ញា និងមន្ត្រីចរាចរណ៍ត្រូវកំណត់យ៉ាងណា?",
+   "relevant_ids": [
+    "article-6"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q30",
+   "question": "តើអ្នកបើកបរត្រូវប្រកាន់ផ្លូវខាងណា?",
+   "relevant_ids": [
+    "article-7"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q31",
+   "question": "តើមន្ត្រីនគរបាលត្រូវចេញបង្កាន់ដៃនៅពេលផាកពិន័យឬទេ?",
+   "relevant_ids": [
+    "article-69"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q32",
+   "question": "តើការដឹកទំនិញលើសទម្ងន់ ឬលើសទំហំកំណត់ត្រូវអនុវត្តតាមបទប្បញ្ញត្តិអ្វី?",
+   "relevant_ids": [
+    "article-57"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q33",
+   "question": "តើគ្រោះថ្នាក់ចរាចរណ៍ដែលបណ្តាលឲ្យរងរបួស ឬស្លាប់ អ្នកបើកបរត្រូវធ្វើអ្វី?",
+   "relevant_ids": [
+    "article-35",
+    "article-37"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q34",
+   "question": "តើច្បាប់ចរាចរណ៍ផ្លូវគោកមានគោលបំណងអ្វី?",
+   "relevant_ids": [
+    "article-1",
+    "article-2"
+   ],
+   "source": "v1"
+  },
+  {
+   "id": "q35",
+   "question": "ច្បាប់ចរាចរណ៍នេះការពារអ្វីខ្លះ ក្រៅពីអាយុជីវិតមនុស្ស?",
+   "relevant_ids": [
+    "article-1"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q36",
+   "question": "ច្បាប់នេះចង់ទប់ស្កាត់បទល្មើសអ្វីដែលកើតមកពីការប្រើផ្លូវ?",
+   "relevant_ids": [
+    "article-2"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q37",
+   "question": "ច្បាប់ចរាចរណ៍នេះប្រើបានគ្រប់ទីកន្លែងក្នុងប្រទេសកម្ពុជាឬ?",
+   "relevant_ids": [
+    "article-3"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q38",
+   "question": "ផ្លូវជាតិតាមច្បាប់ មានន័យថាផ្លូវបែបណា?",
+   "relevant_ids": [
+    "article-4"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q39",
+   "question": "ស្ពានអាកាស និងផ្លូវរូង ចាត់ជាផ្លូវតាមច្បាប់ដែរឬទេ?",
+   "relevant_ids": [
+    "article-4"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q40",
+   "question": "ច្បាប់ចរាចរណ៍នេះសំដៅការពារសុខភាព សត្វ និងបរិស្ថាន ហើយតើក៏មានគោលដៅទប់ស្កាត់អ្វីដែរ?",
+   "relevant_ids": [
+    "article-1",
+    "article-2"
+   ],
+   "types": [
+    "two-article"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q41",
+   "question": "តើអាចបិទក្រដាសផ្សព្វផ្សាយ ឬគូសវាសលើផ្លាកសញ្ញាចរាចរណ៍បានទេ?",
+   "relevant_ids": [
+    "article-5"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q42",
+   "question": "សញ្ញាគ្រោះថ្នាក់បណ្តោះអាសន្នតាមដងផ្លូវ ត្រូវដាក់ឲ្យឆ្ងាយប៉ុណ្ណា?",
+   "relevant_ids": [
+    "article-5"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q43",
+   "question": "បើមានផ្លាកហាមឈប់ តែភ្លើងបៃតងបើកឲ្យទៅ តើត្រូវធ្វើតាមមួយណា?",
+   "relevant_ids": [
+    "article-6"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q44",
+   "question": "នគរបាលលើកដៃឲ្យឈប់ ទោះភ្លើងជាពណ៌បៃតង តើត្រូវធ្វើតាមអ្នកណា?",
+   "relevant_ids": [
+    "article-6"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q45",
+   "question": "ផ្លាកសញ្ញាចរាចរណ៍ និងភ្លើងសញ្ញា ត្រូវតម្រៀបបែបណា ហើយបើផ្ទុយគ្នាអ្វីមានអាទិភាព?",
+   "relevant_ids": [
+    "article-5",
+    "article-6"
+   ],
+   "types": [
+    "two-article"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q46",
+   "question": "នៅកម្ពុជា តើត្រូវបើកបរកៀកខាងស្តាំ ឬខាងឆ្វេងនៃផ្លូវ?",
+   "relevant_ids": [
+    "article-7"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q47",
+   "question": "កូនអាយុ ១៥ ឆ្នាំ អាចបើកម៉ូតូតូចដោយមិនមានបណ្ណបើកបរបានទេ?",
+   "relevant_ids": [
+    "article-8-new"
+   ],
+   "types": [
+    "everyday",
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q48",
+   "question": "ពេលកំពុងបើកបរ តើអ្នកបើកបរត្រូវមានស្មារតីនិងស្ថានភាពបែបណា?",
+   "relevant_ids": [
+    "article-8-new"
+   ],
+   "types": [
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q49",
+   "question": "ភ្លើងបៃតងនៃភ្លើងចរាចរណ៍មានន័យថាអ្វី?",
+   "relevant_ids": [
+    "article-11"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q50",
+   "question": "ភ្លើងក្រហមមានព្រួញហាមបត់ស្តាំ តើអាចបត់ស្តាំបានទេ?",
+   "relevant_ids": [
+    "article-11"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q51",
+   "question": "ឡានពន្លត់អគ្គិភ័យ ត្រូវគោរពល្បឿនកំណត់ដូចអ្នកដទៃដែរឬទេ?",
+   "relevant_ids": [
+    "article-16"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q52",
+   "question": "បើចាំបាច់ត្រូវបើកយឺតខុសធម្មតា តើត្រូវប្រើភ្លើងអ្វីប្រាប់អ្នកផ្សេង?",
+   "relevant_ids": [
+    "article-16"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q53",
+   "question": "ភ្លៀងធ្លាក់ខ្លាំង តើគួរបើកបរក្នុងល្បឿនប៉ុណ្ណា?",
+   "relevant_ids": [
+    "article-17"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q54",
+   "question": "បើកដើរតាមក្រោយឡានមុខជិតពេក ខុសច្បាប់ទេ?",
+   "relevant_ids": [
+    "article-18"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q55",
+   "question": "មុនជែងឡានមុខ តើត្រូវប្រាកដអ្វីខ្លះដើម្បីកុំឲ្យមានគ្រោះថ្នាក់?",
+   "relevant_ids": [
+    "article-19"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q56",
+   "question": "ទោះភ្លើងបៃតងបើក តើអាចបើកចូលផ្លូវប្រសព្វបានទេ បើខាងមុខកកស្ទះ?",
+   "relevant_ids": [
+    "article-21"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q57",
+   "question": "នៅលើផ្លូវដែលត្រូវផ្តល់សិទ្ធិអាទិភាពដល់អ្នកដទៃ តើត្រូវបើកក្នុងល្បឿនបែបណា?",
+   "relevant_ids": [
+    "article-21"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q58",
+   "question": "ក្រៅទីក្រុង បើឡានខូចឈប់លើផ្លូវ តើត្រូវធ្វើអ្វី?",
+   "relevant_ids": [
+    "article-23"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q59",
+   "question": "ពេលមានគំនូសថ្មើរជើងឆ្លង ទោះភ្លើងបៃតង តើអាចបើកបង្ខំថ្មើរជើងបានទេ?",
+   "relevant_ids": [
+    "article-26"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q60",
+   "question": "ពេលយប់នៅក្នុងទីក្រុងដែលមានភ្លើងបំភ្លឺ តើអាចបើកភ្លើងហ្វាបានទេ?",
+   "relevant_ids": [
+    "article-27"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q61",
+   "question": "តើពេលណាត្រូវប្រើភ្លើងកូតជំនួសភ្លើងហ្វា?",
+   "relevant_ids": [
+    "article-27"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q62",
+   "question": "ពេលយប់ បើចង់សុំជែង តើអាចប្រើស៊ីផ្លេបានទេ ឬត្រូវប្រើអ្វីជំនួស?",
+   "relevant_ids": [
+    "article-28"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q63",
+   "question": "ឡានពន្លត់អគ្គិភ័យអាចបន្លឺសូរពិសេសបានគ្រប់ពេលវេលាដែរឬទេ?",
+   "relevant_ids": [
+    "article-28"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q64",
+   "question": "ភ្លើងពណ៌លឿងទុំលើយានជំនិះ សម្រាប់យានប្រភេទអ្វី?",
+   "relevant_ids": [
+    "article-29"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q65",
+   "question": "តើអ្នកបើកឡានធម្មតាអាចដាក់ភ្លើងពណ៌ខៀវ ឬក្រហមបន្ថែមលើឡានខ្លួនបានទេ?",
+   "relevant_ids": [
+    "article-29",
+    "article-30"
+   ],
+   "types": [
+    "two-article",
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q66",
+   "question": "អ្នករុញរទេះដៃ ត្រូវគោរពភ្លើងចរាចរណ៍ដូចអ្នកបើកបរដែរឬទេ?",
+   "relevant_ids": [
+    "article-31"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q67",
+   "question": "ថ្មើរជើងត្រូវធ្វើតាមសញ្ញាបញ្ជារបស់នគរបាលចរាចរណ៍ដែរឬទេ?",
+   "relevant_ids": [
+    "article-31"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q68",
+   "question": "ចង់រៀបក្បួនដង្ហែបុណ្យលើផ្លូវ តើត្រូវមានការអនុញ្ញាតពីអ្នកណា?",
+   "relevant_ids": [
+    "article-32"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q69",
+   "question": "ដឹកមនុស្សលើរទេះសត្វ តើអាចដាក់មនុស្សប៉ុន្មានក៏បានដែរឬទេ?",
+   "relevant_ids": [
+    "article-33"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q70",
+   "question": "អ្នកថ្មើរជើង និងអ្នកជិះសត្វ មានកាតព្វកិច្ចអ្វីខ្លះនៅលើផ្លូវ?",
+   "relevant_ids": [
+    "article-31",
+    "article-33"
+   ],
+   "types": [
+    "two-article"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q71",
+   "question": "នៅពេលកើតគ្រោះថ្នាក់ចរាចរណ៍ តើអ្នកណាជាអ្នកមានសមត្ថកិច្ចចាត់ការ?",
+   "relevant_ids": [
+    "article-34"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q72",
+   "question": "ពេលប៉ះគ្នាតិចតួច តើត្រូវឈប់ភ្លាមៗឬអត់?",
+   "relevant_ids": [
+    "article-35"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q73",
+   "question": "ប៉ះគ្នាតែឡានខូច គ្មានអ្នករបួស តើត្រូវហៅនគរបាលជានិច្ចទេ?",
+   "relevant_ids": [
+    "article-36"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q74",
+   "question": "បើខ្ញុំជាអ្នកឃើញហេតុការណ៍ដែលមានអ្នកស្លាប់ តើត្រូវប្រាប់អ្នកណា?",
+   "relevant_ids": [
+    "article-37"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q75",
+   "question": "ពេលអ្នកការទូតពាក់ព័ន្ធនឹងគ្រោះថ្នាក់ តើអ្នកតំណាងពីក្រសួងណាមកសហការជាមួយនគរបាល?",
+   "relevant_ids": [
+    "article-38"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q76",
+   "question": "ក្រោយគ្រោះថ្នាក់ដែលមានអ្នករបួស តើអ្នកពាក់ព័ន្ធត្រូវធ្វើអ្វីខ្លះ?",
+   "relevant_ids": [
+    "article-35",
+    "article-37"
+   ],
+   "types": [
+    "two-article",
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q77",
+   "question": "បណ្ណបើកបរប្រភេទ ក និង ខ មានសុពលភាពប៉ុន្មានឆ្នាំ?",
+   "relevant_ids": [
+    "article-42"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q78",
+   "question": "អាយុ ៦៥ ឆ្នាំឡើងទៅ ចង់បន្តបើកបរ តើត្រូវធ្វើអ្វីខ្លះ?",
+   "relevant_ids": [
+    "article-42"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q79",
+   "question": "បណ្ណបើកបរប្រភេទ ខ អាចបើករថយន្តដឹកអ្នកដំណើរបានអតិបរមាប៉ុន្មាននាក់?",
+   "relevant_ids": [
+    "article-40-new"
+   ],
+   "types": [
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q80",
+   "question": "រថយន្តដឹកទំនិញទម្ងន់លើស ៣,៥ តោន ត្រូវប្រើបណ្ណបើកបរប្រភេទអ្វី?",
+   "relevant_ids": [
+    "article-40-new"
+   ],
+   "types": [
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q81",
+   "question": "តើអាយុអ្នកបើកបរកំណត់តាមអ្វី ហើយមនុស្សម្នាក់អាចកាន់បណ្ណបើកបរបានប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-41-new"
+   ],
+   "types": [
+    "amended",
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q82",
+   "question": "មិនពាក់មួកសុវត្ថិភាព ត្រូវកាត់ពិន្ទុប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-43"
+   ],
+   "types": [
+    "everyday",
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q83",
+   "question": "បណ្ណបើកបរមានប៉ុន្មានពិន្ទុ ហើយបើអស់ពិន្ទុត្រូវរង់ចាំយូរប៉ុណ្ណាទើបប្រឡងម្តងទៀតបាន?",
+   "relevant_ids": [
+    "article-43",
+    "article-44"
+   ],
+   "types": [
+    "two-article",
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q84",
+   "question": "រ៉ឺម៉កធ្ងន់លើស ៧៥០ គីឡូក្រាម ត្រូវមានផ្លាកលេខដូចឡានដែរឬទេ?",
+   "relevant_ids": [
+    "article-47-new"
+   ],
+   "types": [
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q85",
+   "question": "ឡានត្រូវទៅពិនិត្យលក្ខណៈបច្ចេកទេសនៅឯណា?",
+   "relevant_ids": [
+    "article-49"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q86",
+   "question": "ពេលឆ្លងស្ពានជាមួយឡានដឹកទំនិញ តើត្រូវមើលទម្ងន់កំណត់ពីណា?",
+   "relevant_ids": [
+    "article-57"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q87",
+   "question": "ប្រាក់ពិន័យពេលយឺតយ៉ាវក្នុងការបង់ថ្លៃសេវា ត្រូវកំណត់ដោយប្រកាសរបស់ក្រសួងណាខ្លះ?",
+   "relevant_ids": [
+    "article-58"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q88",
+   "question": "សមាសភាពគណៈកម្មាធិការជាតិសុវត្ថិភាពចរាចរណ៍ផ្លូវគោកមកពីក្រសួង និងស្ថាប័នអ្វីខ្លះ?",
+   "relevant_ids": [
+    "article-59"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q89",
+   "question": "អនុប្រធានអចិន្ត្រៃយ៍នៃគណៈកម្មាធិការជាតិសុវត្ថិភាពចរាចរណ៍ មកពីក្រសួងអ្វី?",
+   "relevant_ids": [
+    "article-59"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q90",
+   "question": "តើគណៈកម្មាធិការជាតិនេះត្រួតពិនិត្យអ្វីខ្លះក្រៅពីរៀបចំគោលនយោបាយ?",
+   "relevant_ids": [
+    "article-59"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q91",
+   "question": "កងរាជអាវុធហត្ថអាចជាមន្ត្រីអនុវត្តច្បាប់ចរាចរណ៍បានដែរឬទេ?",
+   "relevant_ids": [
+    "article-60"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q92",
+   "question": "បើកបរលើសល្បឿនកំណត់ចាប់ពី ៤០ គីឡូម៉ែត្រ/ម៉ោងឡើងទៅ នគរបាលអាចធ្វើអ្វីខ្លះ?",
+   "relevant_ids": [
+    "article-62"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q93",
+   "question": "មិនគោរពស្លាកសញ្ញាឈប់ តើនគរបាលអាចដកបណ្ណបើកបរ និងកាត់ពិន្ទុដែរឬទេ?",
+   "relevant_ids": [
+    "article-62",
+    "article-43"
+   ],
+   "types": [
+    "two-article",
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q94",
+   "question": "នគរបាលអាចជួយសម្រុះសម្រួលករណីគ្រោះថ្នាក់ដែលត្រូវសងតែសំណងខូចខាតបានទេ?",
+   "relevant_ids": [
+    "article-65"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q95",
+   "question": "អ្នកបើកបរស្រវឹង តើនគរបាលអាចឃាត់យានជំនិះទុកបានដែរឬទេ?",
+   "relevant_ids": [
+    "article-66"
+   ],
+   "types": [
+    "penalty",
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q96",
+   "question": "ឡានចតខុសច្បាប់ ត្រូវបានស្ទូចយកទៅទុកនៅកន្លែងណា?",
+   "relevant_ids": [
+    "article-67"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q97",
+   "question": "សេចក្តីសម្រេចលើបណ្តឹងតវ៉ាត្រូវចប់ក្នុងរយៈពេលយូរបំផុតប៉ុន្មានថ្ងៃ?",
+   "relevant_ids": [
+    "article-70"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q98",
+   "question": "បើមិនពេញចិត្តនឹងសេចក្តីសម្រេចរបស់ប្រធានអង្គភាព តើអាចប្តឹងទៅណាបន្ត?",
+   "relevant_ids": [
+    "article-70"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q99",
+   "question": "បើមិនបង់ពិន័យអន្តរការណ៍តាមកាលកំណត់ តើនគរបាលបញ្ជូនសំណុំរឿងទៅកន្លែងណា?",
+   "relevant_ids": [
+    "article-64",
+    "article-87"
+   ],
+   "types": [
+    "two-article",
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q100",
+   "question": "នគរបាលដកបណ្ណបើកបរដោយបំពានច្បាប់ ត្រូវជាប់ពន្ធនាគារប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-74"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q101",
+   "question": "បើកបរគ្មានបណ្ណបើកបរម្តងទីពីរក្នុងរយៈពេល ៦ ខែ ត្រូវជាប់គុក និងពិន័យប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-75-new"
+   ],
+   "types": [
+    "penalty",
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q102",
+   "question": "មិនព្រមឲ្យនគរបាលធ្វើតេស្តអាល់កុល ត្រូវពិន័យជាប្រាក់ប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-76"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q103",
+   "question": "បើកបរស្រវឹងធ្លាប់ត្រូវពិន័យហើយ បន្តល្មើសក្នុង ៦ ខែ ត្រូវទទួលទោសអ្វី?",
+   "relevant_ids": [
+    "article-77-new"
+   ],
+   "types": [
+    "penalty",
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q104",
+   "question": "ដាក់របាំងបិទផ្លូវសាធារណៈ ត្រូវពិន័យជាប្រាក់ចាប់ពីប៉ុន្មានដល់ប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-80"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q105",
+   "question": "បើកបរមិនគោរពសញ្ញាបញ្ជាក្បួនគណៈប្រតិភូ បង្កខូចខាត ត្រូវពិន័យប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-81"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q106",
+   "question": "ប្រើឡានគ្មានផ្លាកលេខ ល្មើសម្តងទីពីរក្នុង ៦ ខែ ត្រូវពិន័យប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-82-new"
+   ],
+   "types": [
+    "penalty",
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q107",
+   "question": "ធ្វេសប្រហែសបើកបរ បណ្តាលឲ្យអ្នកដទៃមិនអាចធ្វើការ ៨ ថ្ងៃ ត្រូវជាប់គុកប៉ុន្មាន?",
+   "relevant_ids": [
+    "article-83"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q108",
+   "question": "បើកបរធ្វេសប្រហែសបណ្តាលឲ្យអ្នកដទៃស្លាប់ ត្រូវពិន័យជាប្រាក់ប៉ុន្មានលានរៀល?",
+   "relevant_ids": [
+    "article-85"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q109",
+   "question": "ផ្លាកលេខក្លែងក្លាយដែលដឹងថាក្លែង ហើយនៅតែយកមកបើកបរ ត្រូវទោសតាមមាត្រាលេខប៉ុន្មាននៃក្រមព្រហ្មទណ្ឌ?",
+   "relevant_ids": [
+    "article-78"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q110",
+   "question": "ក្លែងបន្លំឯកសារដែលចេញដោយអ្នករាជការសាធារណៈ ត្រូវទោសតាមមាត្រាណានៃក្រមព្រហ្មទណ្ឌ?",
+   "relevant_ids": [
+    "article-79"
+   ],
+   "types": [
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q111",
+   "question": "បើអ្នកបើកបរប្រព្រឹត្តល្មើស តើម្ចាស់ ឬអ្នកគ្រប់គ្រងយានត្រូវទទួលខុសត្រូវអ្វីដែរឬទេ?",
+   "relevant_ids": [
+    "article-72"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q112",
+   "question": "បើកបរគ្មានបណ្ណបើកបរ ត្រូវពិន័យអន្តរការណ៍ ហើយបើមិនបង់ តើមានអ្វីកើតឡើង?",
+   "relevant_ids": [
+    "article-75-new",
+    "article-87"
+   ],
+   "types": [
+    "two-article",
+    "penalty",
+    "amended"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q113",
+   "question": "ប្រកាសចាស់ដែលចេញដើម្បីអនុវត្តច្បាប់ចរាចរណ៍ឆ្នាំ ២០០៧ នៅមានសុពលភាពឬទេ?",
+   "relevant_ids": [
+    "article-88"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q114",
+   "question": "បណ្ណបើកបរចាស់ដែលមានស្រាប់ អាចប្រើបន្តបានដល់ពេលណា?",
+   "relevant_ids": [
+    "article-89"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q115",
+   "question": "បណ្ណបើកបរចាស់ដែលមិនត្រឹមត្រូវតាមច្បាប់ថ្មី តើត្រូវធ្វើយ៉ាងណា?",
+   "relevant_ids": [
+    "article-89"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q116",
+   "question": "ក្រៅទីក្រុង អ្នកអង្គុយកៅអីក្រោយរថយន្តត្រូវពាក់ខ្សែក្រវាត់ចាប់ពីពេលណា?",
+   "relevant_ids": [
+    "article-90-new"
+   ],
+   "types": [
+    "amended",
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q117",
+   "question": "ការកាត់ពិន្ទុ និងការទុកបណ្ណជាមោឃៈពេលអស់ពិន្ទុ ចាប់អនុវត្តនៅពេលណា?",
+   "relevant_ids": [
+    "article-91",
+    "article-44"
+   ],
+   "types": [
+    "two-article",
+    "penalty"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q118",
+   "question": "ក្រមព្រះរាជលេខ នស/រកម/០២០៧/០១៧ ត្រូវបានចាត់ទុកយ៉ាងដូចម្តេច?",
+   "relevant_ids": [
+    "article-92"
+   ],
+   "types": [
+    "paraphrase"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q119",
+   "question": "ច្បាប់ថ្មីនេះជំនួសច្បាប់ចរាចរណ៍ផ្លូវគោកឆ្នាំណា?",
+   "relevant_ids": [
+    "article-92"
+   ],
+   "types": [
+    "everyday"
+   ],
+   "source": "v2"
+  },
+  {
+   "id": "q120",
+   "question": "ក្រៅពីច្បាប់ចាស់ឆ្នាំ ២០០៧ តើលិខិតបទដ្ឋានដែលចេញតាមច្បាប់នោះក៏ត្រូវលុបចោលដែរឬទេ?",
+   "relevant_ids": [
+    "article-88",
+    "article-92"
+   ],
+   "types": [
+    "two-article",
+    "paraphrase"
+   ],
+   "source": "v2"
+  }
+ ]
 }

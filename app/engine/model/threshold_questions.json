@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Answerable Khmer questions used only to CHOOSE the retrieval threshold, so that eval_questions.json stays a held-out check. Same format as eval_questions.json, no shared questions. Half are short or informal, the way users type.",
+    "description": "Answerable Khmer questions used only to CHOOSE settings (retrieval threshold, hybrid alpha), so that eval_questions.json stays a held-out check. Same format as eval_questions.json, no shared questions. Half are short or informal, the way users type.",
     "rule": "Do not train on these (training pairs go in train_questions.json) and do not merge them into eval_questions.json."
   },
   "questions": [

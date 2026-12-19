@@ -3,12 +3,81 @@
 Which embedding model retrieves the right law article best for Khmer road-traffic questions?
 All models were run through the same notebook pipeline (`app/engine/model/common.py`), so the only thing that differs is the model.
 
-## 1. Setup
+## 0. Current results: 120-question eval (`eval-v2-120q`)
+
+The original 34-question eval was too small (1 question is about 3%), so it was extended to **120 questions** covering all 12 chapters (86 new questions; see `doc/eval-set-v2.md` if present, and `eval_questions.json` meta). Every model was re-scored on it with `app/engine/model/rescore.py` (cached chunk vectors, only the questions are re-embedded). Sections 1 to 6d below are the earlier **34-question (`eval-v1-34q`) results**, kept as history; where they disagree with this section, use this section.
+
+**Status: draft.** The 86 new questions and their labels were written by an LLM from the law text and have **not yet been checked by a second person**. Treat every number here as provisional until that review is done.
+
+### 0.1 Results
+
+| Config | Recall@1 | Recall@3 | Recall@5 | MRR | Not in top 5 | Query latency (CPU) | RAM added | Params |
+|---|---|---|---|---|---|---|---|---|
+| **bge-m3** | 0.817 | **0.917** | **0.958** | **0.876** | **5** | 208 ms | 1511 MB | 568M |
+| gte fine-tuned | **0.825** | 0.908 | 0.925 | **0.876** | 9 | 79 ms | 1554 MB | 305M |
+| gte untuned | 0.758 | 0.908 | 0.917 | 0.834 | 10 | 79 ms | 1554 MB | 305M |
+| e5-base fine-tuned | 0.767 | 0.858 | 0.917 | 0.831 | 10 | 61 ms | 637 MB | 278M |
+| e5-base untuned | 0.317 | 0.525 | 0.583 | 0.451 | 50 | 61 ms | 637 MB | 278M |
+| bge-m3 at 512 dims | 0.792 | 0.925 | 0.950 | 0.861 | 6 | 208 ms | 1511 MB | 568M |
+| bge-m3 at 256 dims | 0.758 | 0.925 | 0.933 | 0.838 | 8 | 208 ms | 1511 MB | 568M |
+
+Latency, RAM and params were measured once per model (they do not depend on the questions); fine-tuned and truncated variants share the base model's values.
+
+MRR split by question set:
+
+| Config | Old 34 questions | New 86 questions | All 120 |
+|---|---|---|---|
+| bge-m3 | 0.931 | 0.854 | 0.876 |
+| gte fine-tuned | 0.922 | 0.858 | 0.876 |
+| gte untuned | 0.890 | 0.812 | 0.834 |
+| e5-base fine-tuned | 0.913 | 0.798 | 0.831 |
+| e5-base untuned | 0.621 | 0.383 | 0.451 |
+
+All models score lower on the 86 new questions, which use more everyday wording and cover chapters the old set missed.
+
+### 0.2 Paired per-question comparison against bge-m3
+
+Rank of the correct article, better / worse / same out of 120 questions:
+
+| Config | Better | Worse | Same | Top-1 gained | Top-1 lost |
+|---|---|---|---|---|---|
+| gte fine-tuned | 11 | 14 | 95 | 7 | 6 |
+| bge-m3 at 512 dims | 10 | 13 | 97 | 4 | 7 |
+| gte untuned | 10 | 23 | 87 | 6 | 13 |
+| bge-m3 at 256 dims | 11 | 17 | 92 | 4 | 11 |
+| e5-base fine-tuned | 9 | 24 | 87 | 5 | 11 |
+| e5-base untuned | 3 | 77 | 40 | 2 | 62 |
+
+### 0.3 What the 120-question set changes
+
+- **bge-m3 beats untuned gte more clearly than before** (worse on 23 questions, better on 10; on the old set it was 4 to 1).
+- **Fine-tuned gte ties bge-m3 on MRR** (0.876 each; better on 11 questions, worse on 14, a tie). It is 2.6x faster per query. bge-m3 still misses the top 5 on fewer questions (5 vs 9), which matters because only the top few chunks go to the LLM.
+- **Fine-tuned e5-base** gained a lot (0.45 to 0.83) but stays behind bge-m3.
+- **Cutting bge-m3 to 256 dimensions now hurts** (MRR 0.876 to 0.838; 11 questions lose the top spot, 4 gain it). On the old 34 questions it looked free. 512 dimensions is close to neutral (0.861). Dimension truncation also gives no speed gain (the encoder runs in full first), so there is no reason to use it here.
+- **bge-m3 by question type (Recall@1):** everyday wording 0.74 (n=38), paraphrase 0.79 (24), penalty 0.84 (19), two-article 0.91 (11), questions touching an amended `-new` article **0.55** (11). By chapter, chapter 2 (signs and signals, n=6) and chapter 3 (driver rules, n=30) are weakest (MRR 0.59 and 0.76); chapters 7, 8, 10, 11 and 12 are 0.94 to 1.0. Per-chapter groups are small (3 to 7 questions in most), so single chapters are noisy.
+- **q43 and q44** (article 6, which sign has priority) are missed by every model (ranks 23 to 72). Either the question is genuinely hard or the label is wrong; the label review should check them. No label was changed from retrieval results.
+
+### 0.4 Recommendation (provisional, on 120 questions)
+
+- **Champion for quality: bge-m3.** Best Recall@3 and Recall@5, fewest questions missing the top 5, and clearly ahead of every untuned alternative.
+- **Credible fast option: fine-tuned gte-multilingual-base.** Same MRR at 79 ms instead of 208 ms. Costs: more top-5 misses, a pinned model revision with `trust_remote_code`, and a fine-tuning set written by an LLM (needs native-speaker review). Choose it only if CPU latency becomes a real constraint, and re-check on reviewed labels first.
+- **Drop:** e5-base untuned (Recall@1 0.32) and 256-dimension truncation.
+- Hybrid BM25 and the retrieval threshold were tuned on bge-m3 and the old eval set. They are not re-run on the 120 questions yet.
+
+### 0.5 Caveats for this section
+
+- **Unreviewed labels** (see above). If the review changes any label, re-run `rescore.py` and bge-m3.
+- The fine-tuning questions cover the same articles as the eval questions, though the 86 new eval questions were written independently of them. This is not a test on unseen articles.
+- The hybrid BM25 rows in `results.csv` (from the hybrid PR) are still on the old eval version and are not comparable with the rows above. Compare only rows with the same `eval_version`.
+
+---
+
+## 1. Setup (34-question eval, `eval-v1-34q`)
 
 | | |
 |---|---|
 | Task | Given a Khmer question, rank law articles (មាត្រា); the correct article should be near the top |
-| Eval set | `eval_questions.json`, 34 questions (1 question is about 3%) |
+| Eval set | `eval_questions_v1.json`, 34 questions (1 question is about 3%) |
 | Corpus | 115 chunks built from the parsed articles |
 | Chunking | `v1-article-maxchars1500` (same chunk text and content hash `566159e4e5a70ba1` for all models; e5's `info.json` appends its passage prefix to the stored hash) |
 | Scoring | Cosine similarity on normalised vectors; chunks are collapsed to unique articles in rank order |
@@ -29,7 +98,7 @@ Metrics are article-level. A question counts as a hit at K if any relevant artic
 | Max input length used | 1024 | 1024 | 512 |
 | Custom remote code | no | yes (`trust_remote_code=True`) | no |
 
-## 3. Retrieval quality
+## 3. Retrieval quality (34 questions)
 
 | Metric | bge-m3 | gte-multilingual-base | multilingual-e5-base |
 |---|---|---|---|
@@ -93,7 +162,7 @@ bge-m3 is about 2.6x slower per query than gte and 3.4x slower than e5. These re
 | RAM added by model | 1511 MB | 1554 MB | **637 MB** |
 | Needs remote code | no | yes | no |
 
-## 6. Recommendation: champion model
+## 6. Recommendation on the 34-question eval (superseded by section 0.4)
 
 **Champion: bge-m3.** It has the best quality on every metric, and it never ranks the correct article below e5 on any question.
 
@@ -177,5 +246,6 @@ Same data and settings as e5-base (learning rate 1e-5, 2 epochs, batch 8), excep
 ## 8. Reproduce
 
 - Notebooks: `app/engine/model/bge-m3/bge-m3.ipynb`, `app/engine/model/gte-multilingual-base/gte-multilingual-base.ipynb`, `app/engine/model/multilingual-e5-base/multilingual-e5-base.ipynb`
-- Results: `app/engine/model/results.csv` (one row per model, same `chunking_version`)
+- Results: `app/engine/model/results.csv` (one row per model and eval version; compare only rows with the same `chunking_version` and `eval_version`)
+- Re-score all models on the current eval: `python rescore.py` in `app/engine/model` (cached vectors, only questions are embedded)
 - Run on CPU with kernel `Python (khmer-doc)`. Latency and RAM were measured with a fresh-process script and stored in `results.csv` via `common.record_perf`; the bge-m3 and gte notebooks also have a latency cell (section 4).

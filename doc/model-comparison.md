@@ -9,6 +9,8 @@ The original 34-question eval was too small (1 question is about 3%), so it was 
 
 **Status: draft.** The 86 new questions and their labels were written by an LLM from the law text and have **not yet been checked by a second person**. Treat every number here as provisional until that review is done.
 
+**Fine-tuned rows are out of date.** After these runs, 20 of the 101 training questions were reworded because they nearly copied an eval or dev question (for example `t034` and `q14`). Both models must be retrained with `finetune.py` on the new `train_questions.json` before their scores are quoted. Leaving out the 7 eval questions with the closest copies, fine-tuned gte and bge-m3 still tie on MRR (0.869 each).
+
 ### 0.1 Results
 
 | Config | Recall@1 | Recall@3 | Recall@5 | MRR | Not in top 5 | Query latency (CPU) | RAM added | Params |
@@ -51,18 +53,18 @@ Rank of the correct article, better / worse / same out of 120 questions:
 ### 0.3 What the 120-question set changes
 
 - **bge-m3 beats untuned gte more clearly than before** (worse on 23 questions, better on 10; on the old set it was 4 to 1).
-- **Fine-tuned gte ties bge-m3 on MRR** (0.876 each; better on 11 questions, worse on 14, a tie). It is 2.6x faster per query. bge-m3 still misses the top 5 on fewer questions (5 vs 9), which matters because only the top few chunks go to the LLM.
+- **Fine-tuned gte ties bge-m3 on MRR** (0.876 each; better on 11 questions, worse on 14, a tie). It is 2.6x faster per query. bge-m3 still misses the top 5 on fewer questions (5 vs 9), which matters because only the top few chunks go to the LLM. On the 30 informal dev questions bge-m3 is clearly ahead (MRR 0.933 vs 0.869), so the tie holds only on the eval set.
 - **Fine-tuned e5-base** gained a lot (0.45 to 0.83) but stays behind bge-m3.
 - **Cutting bge-m3 to 256 dimensions now hurts** (MRR 0.876 to 0.838; 11 questions lose the top spot, 4 gain it). On the old 34 questions it looked free. 512 dimensions is close to neutral (0.861). Dimension truncation also gives no speed gain (the encoder runs in full first), so there is no reason to use it here.
 - **bge-m3 by question type (Recall@1):** everyday wording 0.74 (n=38), paraphrase 0.79 (24), penalty 0.84 (19), two-article 0.91 (11), questions touching an amended `-new` article **0.55** (11). By chapter, chapter 2 (signs and signals, n=6) and chapter 3 (driver rules, n=30) are weakest (MRR 0.59 and 0.76); chapters 7, 8, 10, 11 and 12 are 0.94 to 1.0. Per-chapter groups are small (3 to 7 questions in most), so single chapters are noisy.
-- **q43 and q44** (article 6, which sign has priority) are missed by every model (ranks 23 to 72). Either the question is genuinely hard or the label is wrong; the label review should check them. No label was changed from retrieval results.
+- **q43 and q44** (article 6, which sign has priority) are missed by every model (ranks 23 to 72). The labels are right: article 6 says a traffic light overrides a sign, and an officer's signal overrides both. This is a real retrieval failure.
 
 ### 0.4 Recommendation (provisional, on 120 questions)
 
 - **Champion for quality: bge-m3.** Best Recall@3 and Recall@5, fewest questions missing the top 5, and clearly ahead of every untuned alternative.
 - **Credible fast option: fine-tuned gte-multilingual-base.** Same MRR at 79 ms instead of 208 ms. Costs: more top-5 misses, a pinned model revision with `trust_remote_code`, and a fine-tuning set written by an LLM (needs native-speaker review). Choose it only if CPU latency becomes a real constraint, and re-check on reviewed labels first.
 - **Drop:** e5-base untuned (Recall@1 0.32) and 256-dimension truncation.
-- Hybrid BM25 and the retrieval threshold were tuned on bge-m3 and the old eval set. They are not re-run on the 120 questions yet.
+- The retrieval threshold (0.50) was re-checked on the 120 questions and still refuses none of them. Hybrid BM25 has not been re-run on them yet.
 
 ### 0.5 Caveats for this section
 

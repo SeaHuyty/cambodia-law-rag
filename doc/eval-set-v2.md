@@ -45,9 +45,9 @@ Whole set: 15 questions have more than one `relevant_id`, and 18 touch an amende
 
 ## Independence from other question sets
 
-- No exact duplicate between this set, `train_questions.json` and `threshold_questions.json` (checked in code). A semantic check found seven near-copies (similarity 0.90 or higher); they were rewritten, and no pair is now above 0.90. Some questions remain topical neighbours (0.85 to 0.89) because they ask about the same article in different words.
+- No exact duplicate between this set, `train_questions.json` and `threshold_questions.json` (checked in code). A semantic check found seven near-copies (similarity 0.90 or higher); they were rewritten. A later text comparison still found close copies in `train_questions.json` of some original and dev questions, so 20 training questions were reworded. Some questions remain topical neighbours (0.85 to 0.89) because they ask about the same article in different words.
 - Never train or tune on this file. Choose thresholds and hybrid settings on `threshold_questions.json`.
 
 ## How to change this set
 
-Changing any question or label changes `meta.eval_version` in `eval_questions.json`. Then re-run `python rescore.py` and the bge-m3 notebook in `app/engine/model`, and compare only `results.csv` rows with the same `eval_version`.
+Changing any question or label changes `meta.eval_version` in `eval_questions.json`. Then re-run `python rescore.py` in `app/engine/model` (it covers every model, bge-m3 included), and compare only `results.csv` rows with the same `eval_version`.
